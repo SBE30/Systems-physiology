@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SBEG103 Physiology Quiz</title>
+<meta name="claude:search" content="Interactive multiple-choice and true/false quiz app for the SBEG103 Systems Physiology course. Choose one of five lectures (self study, cardiovascular and respiratory, plus their engineering perspectives) or a mixed quiz of all lectures, answer one question at a time and get instant feedback, explanations and a final score. A clean card-based exam-practice tool, similar to a flashcard study app.">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b2030;--mu:#6b7285;--bd:#e3e6ef;--ac:#3b5bdb;--acb:#3b5bdb;--acs:#e8edff;--ok:#1e8e4e;--oks:#e3f6ea;--no:#d33a3a;--nos:#fde9e9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1b1f2b;--tx:#eceef6;--mu:#9aa1b8;--bd:#2a3042;--ac:#8aa0ff;--acs:#232a45;--ok:#4cc27d;--oks:#17301f;--no:#ff6b6b;--nos:#3a1c1f}}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1b1f2b;--tx:#eceef6;--mu:#9aa1b8;--bd:#2a3042;--ac:#8aa0ff;--acs:#232a45;--ok:#4cc27d;--oks:#17301f;--no:#ff6b6b;--nos:#3a1c1f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:4px 0}h2{font-size:19px;line-height:1.35;margin:12px 0 14px}h3{margin:22px 0 8px}
+.sub{color:var(--mu);margin:0 0 18px}
+button{font:inherit;color:inherit;cursor:pointer}
+.lc{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:14px;border:1px solid var(--bd);border-radius:14px;background:var(--card);text-align:left}
+.lc:active,.op:active{transform:scale(.99)}
+.em{font-size:26px}.lc .tx{flex:1;display:flex;flex-direction:column}.lc small{color:var(--mu)}
+.bs{font-size:13px;font-weight:600;color:var(--ac);background:var(--acs);padding:4px 9px;border-radius:99px;white-space:nowrap}
+.lc.all{background:var(--acb);border-color:var(--acb);color:#fff}.lc.all small{color:#e8edff}.lc.all .bs{background:#ffffff33;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--mu);font-size:14px}
+.back{background:none;border:0;color:var(--ac);padding:6px 0;font-weight:600}
+.pg{height:6px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0 14px}.pg i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.tag{display:inline-block;font-size:12px;color:var(--ac);background:var(--acs);padding:2px 9px;border-radius:99px}
+.op{display:block;width:100%;margin:0 0 9px;padding:13px 14px;border:1.5px solid var(--bd);border-radius:12px;background:var(--card);text-align:left}
+.op.ok{border-color:var(--ok);background:var(--oks)}.op.no{border-color:var(--no);background:var(--nos)}.op:disabled{color:var(--tx);cursor:default}
+.fb{margin:6px 0 12px;padding:12px 14px;border-radius:12px}.fb p{margin:4px 0 0}.fb.g{background:var(--oks)}.fb.b{background:var(--nos)}
+.btn{display:block;width:100%;padding:14px;margin:0 0 10px;border:0;border-radius:12px;background:var(--acb);color:#fff;font-weight:700}
+.btn.alt{background:var(--acs);color:var(--ac)}
+.res{text-align:center;padding:18px 0}.big{font-size:54px;font-weight:800}.pc{color:var(--mu);font-size:18px}
+.rv{padding:11px 13px;margin:0 0 9px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}.rv span{display:block;color:var(--ok);margin:3px 0}.rv small{color:var(--mu)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const L=[
+{id:'l6',t:'Lecture 6',n:'Self Study',e:'🦴',q:[
+["Roughly how much of bone is inorganic (mainly hydroxyapatite)?",["35%","50%","65%","90%"],2,"Bone is ~65% inorganic (calcium phosphate) and ~35% organic (mostly collagen type I)."],
+["Which tissue is avascular (has no blood vessels)?",["Cartilage","Bone","Skeletal muscle","Bone marrow"],0,"Cartilage is avascular; bone and muscle are richly supplied with blood."],
+["According to Wolff’s Law, bone…",["adapts to the loads placed on it","never changes after growth","gets weaker with exercise","remodels only after fractures"],0,"More load makes bone stronger and stiffer; less load makes it weaker."],
+["Osteoporosis is an example of…",["positive bone remodeling","negative bone remodeling","tendon elastic recoil","cartilage growth"],1,"Lower bone mineral density and mass weaken bone and raise fracture risk."],
+["Which structure connects muscle to bone?",["Ligament","Tendon","Cartilage","Synovium"],1,"Tendons connect muscle to bone and transmit force; ligaments connect bone to bone."],
+["Some tendons can return what fraction of the energy they store?",["10%","25%","50%","over 90%"],3,"Elastic recoil returns over 90% of stored energy, saving energy in running and jumping."],
+["Why are ligaments called passive joint stabilizers?",["They need no metabolic energy (ATP)","They contract to hold the joint","They are rich in blood vessels","They secrete synovial fluid"],0,"They stabilize joints and limit motion at the physiologic range without using ATP."],
+["The degrees of freedom (DoF) of a joint depend on…",["the number of axes of motion","its blood supply","tendon length","bone density"],0,"Joints are classified by the number of axes of motion they allow."],
+["Which collagen type predominates in bone?",["Type I","Type II","Type III","Elastin"],0,"Bone, tendons and ligaments are mainly collagen type I."],
+["Cartilage is mostly collagen type…",["I","II","III","IV"],1,"Type II (elastin in elastic cartilage)."],
+["The cells of cartilage are called…",["osteocytes","fibroblasts","chondrocytes","myocytes"],2,"Chondrocytes live in the gel-like matrix."],
+["Cartilage is roughly what percentage water?",["10–20%","30–40%","50–60%","70–80%"],3,"Mostly water plus collagen and proteoglycans."],
+["Which tissue has very little extracellular matrix?",["Muscle","Bone","Cartilage","Ligament"],0,"Muscle is mostly cells (fibers)."],
+["In muscle mechanics, tendons act as the…",["Series Elastic Component","Contractile element","Ground substance","Sesamoid"],0,"Tendons = Series Elastic Component (SEC)."],
+["Tendons let muscle fibers attach at an angle. This is…",["pennation","remodeling","proprioception","crimping"],0,"Pennation: fibers insert at an angle."],
+["Which is a sesamoid bone embedded in a tendon?",["Femur","Patella","Humerus","Sternum"],1,"The patella sits within the quadriceps tendon."],
+["Ligaments contribute to proprioception through…",["osteoclasts","stretch-sensitive mechanoreceptors","synovial fluid","collagen type II"],1,"They also restrict motion at the physiologic limit."],
+["Which structures cushion a synovial joint?",["Cartilage and synovial fluid","Ligaments and tendons","Osteoblasts","Muscle fibers"],0,"They absorb shock and protect the bones."],
+["Prolonged bed rest most likely causes…",["positive remodeling","negative remodeling","bone thickening","cartilage ossification"],1,"Without load, bone gets weaker and less stiff."],
+["Muscle is about 75% water and 20%…",["proteins (actin, myosin)","minerals","collagen type I","proteoglycans"],0,"Actin and myosin are its main proteins."]],f:[
+["Cartilage is richly supplied with blood vessels.",0,"Cartilage is avascular."],
+["Bone is about 65% inorganic mineral.",1,"Mainly hydroxyapatite (calcium phosphate)."],
+["Ligaments connect bone to bone.",1,"They stabilize joints."],
+["Tendons connect bone to bone.",0,"Tendons connect muscle to bone."],
+["Wolff’s Law says exercise makes bone weaker.",0,"Loading makes bone stronger and stiffer."],
+["Prolonged bed rest causes negative bone remodeling.",1,"Removing load weakens bone over time."],
+["Ligaments need ATP to stabilize a joint.",0,"They are passive stabilizers."],
+["Some tendons return over 90% of the energy they store.",1,"Elastic recoil saves energy in running and jumping."],
+["Muscle has a rich capillary blood supply.",1,"Muscle is highly vascular."],
+["Joints permit movement but play no role in stability.",0,"Joints also stabilize, e.g. hip and shoulder."]]},
+{id:'l7',t:'Lecture 7',n:'The Cardiovascular System',e:'❤️',q:[
+["Which valve lies between the left atrium and left ventricle?",["Tricuspid","Pulmonary","Bicuspid (mitral)","Aortic"],2,"The bicuspid (mitral) valve guards the left AV opening; the tricuspid guards the right."],
+["What is the purpose of the ~0.1 s AV node delay?",["Speed up ventricular contraction","Let the atria finish emptying into the ventricles","Reset the SA node","Close the semilunar valves"],1,"The AV node holds the impulse so ventricular filling is complete before they contract."],
+["The second heart sound (S2) is caused by closure of…",["tricuspid and mitral valves","the semilunar valves","the SA node firing","the atrial walls"],1,"S1 = AV valve closure; S2 = semilunar (aortic and pulmonary) valve closure."],
+["Baroreceptors are located in the…",["carotid sinus and aortic arch","medulla only","atria only","pulmonary veins"],0,"They sense arterial wall stretch (pressure) at the carotid sinus and aortic arch."],
+["After a rise in blood pressure, the baroreflex…",["slows heart rate via parasympathetic acetylcholine","speeds heart rate via norepinephrine","has no effect on the SA node","only raises vessel resistance"],0,"The medulla signals parasympathetic neurons; ACh on the SA node slows HR, so pressure falls (negative feedback)."],
+["Frank–Starling: greater diastolic filling leads to…",["weaker contraction","stronger contraction and higher stroke volume","lower preload","slower SA node firing"],1,"More stretch optimizes actin–myosin overlap, so SV rises without any nerve or hormone signal."],
+["The Bowditch (staircase) effect means a higher heart rate…",["weakens contraction","has no effect","produces progressively stronger beats","closes valves earlier"],2,"At higher rates calcium isn’t fully cleared between beats, so contractions strengthen."],
+["In the feedback-control view of the heart, the medulla acts as the…",["sensor","controller (signal processor)","actuator","pump"],1,"Sensors (baro- and chemoreceptors) feed the medulla, which drives the ANS to the actuators (heart and vessels)."],
+["Which chambers pump blood out of the heart?",["Atria","Ventricles","Venae cavae","Valves"],1,"Atria receive blood; ventricles eject it."],
+["Which wall layer contains the contractile muscle fibers?",["Epicardium","Myocardium","Endocardium","Pericardium"],1,"The myocardium is the middle, muscular layer."],
+["Deoxygenated blood leaves the right ventricle through the…",["aorta","pulmonary veins","pulmonary arteries","venae cavae"],2,"Via the pulmonary valve to the lungs."],
+["The SA node, the natural pacemaker, lies in the…",["lower left ventricle","upper right atrium","septum","left atrium"],1,"It fires about 60–100 times per minute."],
+["Which are latent (backup) pacemakers?",["AV node and Purkinje fibers","Atrial walls only","Valves","Baroreceptors"],0,"They can take over if the SA node fails."],
+["After the AV node, the impulse travels through the…",["internodal pathway","bundle of His","SA node","carotid sinus"],1,"Bundle of His, bundle branches, then Purkinje fibers."],
+["Gap junctions in intercalated discs let cardiac cells act as a…",["syncytium","valve","sensor","reservoir"],0,"The myocardium contracts as one unit."],
+["Sympathetic stimulation of the heart causes…",["slower, weaker beats","faster, stronger beats","no change","valve closure"],1,"Norepinephrine raises HR and contractility."],
+["The Anrep effect is the heart’s response to a rise in…",["afterload","heart rate","venous return","pH"],0,"Higher afterload, then stronger contraction within minutes."],
+["Which protein is the main determinant of muscle stiffness in diastole?",["Titin","Myosin","Troponin","Elastin"],0,"Titin contains spring-like sections."],
+["Stretching a ventricle far beyond its optimal length…",["raises force further","reduces force","has no effect","stops the SA node"],1,"Poor actin–myosin overlap lowers force."],
+["Which ECG device is the clinic standard for rhythm and conduction problems?",["12-lead ECG","Smartwatch ECG","Holter patch","Pulse oximeter"],0,"Smartwatch ECG is single-lead screening only."]],f:[
+["The atria are the main pumping chambers.",0,"Ventricles do the main pumping."],
+["The SA node fires about 60–100 times per minute.",1,"It is the natural pacemaker."],
+["Semilunar valves stay shut while the ventricles fill.",1,"They open only during ejection."],
+["The tricuspid and bicuspid valves swing shut during systole.",1,"This prevents backflow into the atria."],
+["The baroreflex is a slow response to pressure changes.",0,"It is fast."],
+["Frank–Starling regulation needs a nerve or hormone signal.",0,"It is intrinsic to the heart."],
+["Parasympathetic (vagal) nerves slow the heart rate.",1,"Acetylcholine acts on the SA node."],
+["Stretch beyond the optimal length increases contractile force.",0,"Too much stretch reduces force."],
+["A smartwatch ECG alert is a diagnosis.",0,"Alerts are prompts needing clinical confirmation."],
+["Local (intrinsic) control needs no signal from outside the heart.",1,"E.g. Frank–Starling, Anrep, Bowditch."]]},
+{id:'l8',t:'Lecture 8',n:'Cardiovascular Engineering Perspective',e:'⚙️',q:[
+["At rest, flow through the pulmonary circulation compared with the systemic is…",["about half","equal (they are in series)","double","unrelated"],1,"The two circuits are in series, so both carry the same flow, about 5 L/min at rest."],
+["HR = 70 beats/min and SV = 70 mL. What is the cardiac output?",["≈ 1 L/min","≈ 5 L/min","≈ 10 L/min","≈ 49 L/min"],1,"CO = SV × HR = 70 × 70 = 4900 mL/min ≈ 5 L/min."],
+["The Fick principle gives cardiac output as…",["O₂ consumption ÷ arteriovenous O₂ difference","SV ÷ HR","ΔP × R","dye amount × time"],0,"CO = VO₂ / (O₂ arterial − O₂ venous); oxygen acts as the tracer."],
+["In thermodilution, a smaller temperature drop at the pulmonary artery means…",["lower blood flow","higher blood flow","no flow","a faulty valve"],1,"The temperature drop is inversely proportional to flow: more flow dilutes the cold saline more."],
+["If a vessel’s radius doubles (same ΔP), flow becomes…",["2 times","4 times","8 times","16 times"],3,"Poiseuille: flow ∝ r⁴, so 2⁴ = 16× flow (resistance falls to 1/16)."],
+["Blood pressure is 120/80 mmHg. What is the mean arterial pressure?",["100 mmHg","93 mmHg","40 mmHg","80 mmHg"],1,"MAP = diastolic + ⅓ pulse pressure = 80 + 40/3 ≈ 93 mmHg, since diastole lasts longer than systole."],
+["On the ECG, the PR segment represents…",["atrial depolarization","AV nodal delay","ventricular repolarization","ventricular filling"],1,"P = atrial depolarization; PR segment = AV nodal delay; QRS = ventricular depolarization; T = repolarization."],
+["In the electrical analogy of a vessel, wall compliance behaves like a…",["resistor","inductor","capacitor","battery"],2,"Resistance is the resistor, blood inertia is the inductor, and compliance C = dV/dp is the capacitor."],
+["The only point where an action potential passes from atria to ventricles is the…",["AV node","SA node","Purkinje fibers","interatrial pathway"],0,"Fibrous tissue insulates the rest."],
+["Stroke volume equals…",["EDV − ESV","EDV + ESV","HR × CO","ESV ÷ EDV"],0,"End-diastolic minus end-systolic volume."],
+["The plateau of the cardiac action potential is due to…",["slow Ca²⁺ channels opening","fast Na⁺ channels","K⁺ channels","Cl⁻ channels"],0,"It prolongs depolarization and strengthens contraction."],
+["The SA node prepotential (slow rise to threshold) is due to…",["slow Na⁺ influx","rapid K⁺ outflux","Ca²⁺ outflux","Cl⁻ influx"],0,"Rapid Ca²⁺ influx then causes depolarization."],
+["With BP 120/80 mmHg, the pulse pressure is…",["40 mmHg","80 mmHg","100 mmHg","200 mmHg"],0,"Systolic minus diastolic."],
+["Mean arterial pressure equals…",["CO × total peripheral resistance","SV ÷ HR","CO ÷ TPR","systolic × diastolic"],0,"MAP = CO × TPR."],
+["Blood in large vessels is how viscous compared with water?",["Equal","About 3 times","About 30 times","Half"],1,"Roughly three times water."],
+["Systemic organs are supplied by the aorta in…",["series","parallel","a single loop","no fixed pattern"],1,"Each organ branches in parallel."],
+["In Hamilton’s dye method, CO = ADI ÷ (MDC × DFP). DFP is the…",["duration of first passage","dye flow pressure","diastolic filling period","dilution factor"],0,"ADI = amount of dye injected; MDC = mean dye concentration."],
+["A standard ECG has how many leads?",["3","6","12","24"],2,"6 limb leads plus 6 chest leads."],
+["The area of the pressure–volume loop represents…",["work done per beat","heart rate","preload","valve area"],0,"Net pressure–volume work of each beat."],
+["In thermodilution, the catheter’s injection opening sits in the…",["right atrium","left ventricle","aorta","pulmonary vein"],0,"The thermistor tip is in the pulmonary artery."]],f:[
+["Flow depends on the pressure difference between a vessel’s ends, not the absolute pressures.",1,"F = ΔP/R."],
+["A vessel with ends at 180 and 100 mmHg has more flow than one at 90 and 10 mmHg (same R).",0,"Both ΔP = 80 mmHg, so flow is equal."],
+["Vascular resistance is directly proportional to r⁴.",0,"It is inversely proportional to r⁴."],
+["The pulmonary and systemic circulations are in parallel.",0,"They are in series."],
+["For 120/80 mmHg, mean arterial pressure is exactly 100 mmHg.",0,"MAP ≈ 93 mmHg."],
+["Cardiac cells have a true stable resting potential.",0,"They show a spontaneous pacemaker potential."],
+["The prolonged cardiac action potential gives a stronger contraction than in skeletal muscle.",1,"The plateau lasts about 200 ms."],
+["In the Fick method, oxygen is used as the tracer.",1,"CO = VO₂ / arteriovenous O₂ difference."],
+["The 12-lead ECG has 6 limb leads and 6 chest leads.",1,"The same 12 leads are used routinely."],
+["Pulse contour analysis is invasive and cannot be used continuously.",0,"It is non-invasive and suits continuous monitoring."]]},
+{id:'l9',t:'Lecture 9',n:'Respiration',e:'🌬️',q:[
+["Quiet (resting) expiration is…",["active, driven by the diaphragm","passive, driven by elastic recoil","driven by the internal intercostals","impossible without accessory muscles"],1,"Inspiratory muscles relax and recoil of lungs and chest wall expels air. Only forced expiration is active."],
+["During inspiration, alveolar pressure is…",["above atmospheric","below atmospheric","unchanged","equal to pleural pressure"],1,"The diaphragm flattens, thoracic volume rises, and alveolar pressure drops below atmospheric so air flows in."],
+["Halving an airway’s radius raises resistance about…",["2-fold","4-fold","8-fold","16-fold"],3,"R ∝ 1/r⁴, so half the radius gives 2⁴ = 16× resistance (why bronchoconstriction in asthma matters)."],
+["What does pulmonary surfactant do?",["Raises surface tension","Lowers alveolar surface tension","Increases airway resistance","Stores oxygen"],1,"It lowers surface tension and prevents alveolar collapse (atelectasis) on exhalation."],
+["Typical alveolar PO₂ vs pulmonary capillary blood PO₂ is…",["104 vs 40 mmHg","40 vs 104 mmHg","104 vs 104 mmHg","45 vs 40 mmHg"],0,"O₂ diffuses down its partial-pressure gradient from alveolar air (~104) into blood (~40 mmHg)."],
+["Which change shifts the haemoglobin dissociation curve to the right?",["Increased CO₂","Decreased temperature","Increased pH","Decreased 2,3-BPG"],0,"↑CO₂, ↑temperature, ↑2,3-BPG or ↓pH lower O₂ affinity and promote unloading in tissues."],
+["Peripheral chemoreceptors are found in the…",["medulla","carotid and aortic bodies","alveoli","pons"],1,"Carotid and aortic bodies sense blood O₂, CO₂ and pH; central chemoreceptors sit in the medulla."],
+["A reduced FEV₁/FVC ratio suggests…",["a restrictive pattern","an obstructive pattern","normal lungs","a high residual volume only"],1,"Obstruction slows forced exhalation, so FEV₁ falls more than FVC."],
+["How many lobes does the right lung have?",["2","3","4","5"],1,"Right lung: 3 lobes; left lung: 2."],
+["The epiglottis…",["prevents food entering the windpipe","produces surfactant","generates the breathing rhythm","exchanges gases"],0,"It covers the glottis when swallowing."],
+["Which is part of the lower respiratory tract?",["Larynx","Pharynx","Trachea","Nasal chamber"],2,"Lower tract: trachea to alveoli."],
+["Quiet inspiration is produced mainly by the…",["diaphragm and external intercostals","abdominal muscles","internal intercostals","accessory muscles only"],0,"The diaphragm flattens; the ribs are lifted."],
+["Each haemoglobin molecule can bind up to how many O₂?",["1","2","4","8"],2,"Up to four O₂ molecules."],
+["CO₂ diffuses…",["from blood to alveoli","from alveoli to blood","equally both ways","only during exercise"],0,"Blood PCO₂ ≈ 45 vs alveolar ≈ 40 mmHg."],
+["The pre-Bötzinger complex is a key…",["rhythm-generating network","chemoreceptor","gas-exchange unit","lung lobe"],0,"It sits in the medulla."],
+["Under normal conditions the major drive to breathe is…",["low O₂","CO₂-related changes","high temperature","lung volume"],1,"Chemoreceptors respond mainly to CO₂ and pH."],
+["Pulse oximetry estimates…",["SpO₂ using red and infrared light","PaCO₂","residual volume","airway resistance"],0,"It does not measure PaCO₂ or ventilation."],
+["Which electrode measures PaO₂ in a blood gas analyser?",["Glass","Severinghaus","Clark","Reference only"],2,"Glass = pH; Severinghaus = PaCO₂."],
+["CPAP is commonly used for…",["obstructive sleep apnoea","pneumothorax","emphysema surgery","lung cancer"],0,"It keeps the airway open with positive pressure."],
+["An electronic nose analyses…",["volatile organic compounds in breath","blood pH","chest movement","airway pressure"],0,"A sensor-array pattern is classified by algorithms."]],f:[
+["The left lung has three lobes.",0,"Left: 2 lobes; right: 3."],
+["Quiet inspiration is active.",1,"The diaphragm contracts; quiet expiration is passive."],
+["Low compliance, as in pulmonary fibrosis, makes lungs harder to inflate.",1,"More effort is needed to expand them."],
+["Residual volume can be measured by simple spirometry.",0,"It needs gas dilution or plethysmography."],
+["Pulse oximetry measures PaCO₂ and ventilation.",0,"It estimates SpO₂ only."],
+["Central chemoreceptors lie in the medulla and respond mainly to CO₂-related changes.",1,"They sense changes in cerebrospinal fluid."],
+["The ~150 mL anatomical dead space takes part in gas exchange.",0,"Dead space air does not exchange gas."],
+["Pressure-targeted ventilation limits inspiratory pressure, so volume varies.",1,"Volume-targeted does the opposite."],
+["E-nose breathprints are unaffected by diet, smoking and medication.",0,"These factors do affect them."],
+["A left shift of the haemoglobin curve favours O₂ loading in the lungs.",1,"Higher affinity means better loading."]]},
+{id:'l10',t:'Lecture 10',n:'Respiratory Engineering Perspective',e:'📐',q:[
+["Normal resting pleural pressure averages about…",["+5 cmH₂O","0 cmH₂O","−5 cmH₂O","−760 mmHg"],2,"It is subatmospheric because the lungs recoil inward while the chest wall pulls outward."],
+["By Laplace (P = 2T/r), without surfactant a small alveolus…",["has lower pressure than a large one","has higher pressure and tends to collapse into a larger one","is unaffected by surface tension","never collapses"],1,"A smaller radius gives a larger inward pressure, so it would empty into the larger alveolus."],
+["Compliance is defined as…",["ΔP/ΔV","ΔV/ΔP","P × V","V/T"],1,"C = ΔV/ΔP. Low compliance (e.g. fibrosis) raises the work of breathing."],
+["VC = 4.6 L and RV = 1.2 L. What is TLC?",["3.4 L","4.6 L","5.8 L","6.8 L"],2,"TLC = VC + RV = 5.8 L. RV, and so TLC, cannot be measured by spirometry."],
+["At FRC, the lung’s inward recoil is balanced by…",["diaphragm contraction","the chest wall’s outward force","atmospheric pressure","surfactant"],1,"At FRC (= RV + ERV) the pressure across the whole respiratory system is zero."],
+["TV = 500 mL, dead space = 150 mL, RR = 12/min. Alveolar ventilation?",["6000 mL/min","4200 mL/min","1800 mL/min","350 mL/min"],1,"(TV − dead space) × RR = 350 × 12 = 4200 mL/min, versus 6 L/min total ventilation."],
+["By Fick’s law, diffusion across the alveolar membrane falls when…",["surface area increases","the membrane gets thicker","the pressure gradient increases","diffusibility increases"],1,"Flow = A·D·ΔP/T: it rises with area and ΔP, and falls as thickness T increases."],
+["Inspired (humidified, 37 °C) PO₂ at sea level (PB = 760, FO₂ = 0.21) is about…",["160 mmHg","150 mmHg","760 mmHg","47 mmHg"],1,"Dalton: Px = (PB − 47) × F = 713 × 0.21 ≈ 150 mmHg."],
+["Normally only about what pressure gradient is needed to move air?",["1–2 cmH₂O","20 cmH₂O","50 cmH₂O","760 mmHg"],0,"Airway radii are large, so resistance is very low."],
+["Alveolar interdependence helps stability because…",["neighbouring alveoli pull a collapsing alveolus open","it raises surface tension","it removes dead space","it thickens the membrane"],0,"Stretched neighbours recoil and expand it."],
+["Surfactant is secreted by…",["alveolar type II cells","goblet cells","chondrocytes","type I pneumocytes"],0,"It is a lipoprotein that lowers surface tension."],
+["Which is a function of surfactant?",["Reduces the work of breathing","Raises surface tension","Increases dead space","Blocks diffusion"],0,"It also stabilizes alveolar size and keeps alveoli dry."],
+["IRV = 3.0 L and TV = 0.5 L. The inspiratory capacity is…",["2.5 L","3.5 L","4.6 L","5.8 L"],1,"IC = IRV + TV."],
+["RV and FRC can be measured by…",["helium dilution or plethysmography","simple spirometry","pulse oximetry","peak flow"],0,"A spirometer cannot measure the air left after maximal expiration."],
+["In emphysema, reduced elastic recoil means…",["expiratory muscles must help empty the lungs","expiration is fully passive","dead space vanishes","compliance falls"],0,"Passive expiration may be inadequate even at rest."],
+["TV = 0.5 L at 12 breaths/min gives pulmonary ventilation of…",["3 L/min","6 L/min","12 L/min","0.5 L/min"],1,"QV = TV × RR."],
+["Boyle’s law states that at constant temperature…",["P × V is constant","V/T is constant","P/T is constant","V ∝ √MW"],0,"P₁V₁ = P₂V₂."],
+["Graham’s law says the diffusion rate is proportional to…",["1/√MW","MW","MW²","1/MW²"],0,"Lighter gases diffuse faster."],
+["For gas diffusion, the driving gradient is in…",["partial pressure","hydraulic pressure","oncotic pressure","temperature"],0,"Partial pressure reflects gas concentration."],
+["Alveolar pressure 0 and pleural −5 cmH₂O give a lung-wall pressure of…",["+5 cmH₂O","−5 cmH₂O","0 cmH₂O","−10 cmH₂O"],0,"Alveolar − pleural = 0 − (−5) = 5 cmH₂O."]],f:[
+["Gas flows from a region of high pressure to low pressure.",1,"Like any fluid."],
+["Poiseuille: flow is inversely proportional to the pressure difference.",0,"Flow is directly proportional to ΔP."],
+["Surfactant lowers surface tension more in small alveoli than in large ones.",1,"This equalizes collapsing pressures."],
+["Anatomic dead space air takes part in gas exchange.",0,"It stays in the conducting airways."],
+["Exhalation during normal breathing is passive.",1,"Elastic recoil drives it."],
+["At the end of inspiration, alveolar pressure equals atmospheric, so flow stops.",1,"Lung recoil equals pleural pressure."],
+["FRC = RV + ERV.",1,"Typical value about 2.3 L."],
+["TLC can be measured directly by spirometry.",0,"It includes RV, which spirometry cannot measure."],
+["Pulmonary fibrosis reduces the work of breathing.",0,"Lower compliance increases it."],
+["Atmospheric pressure at sea level is 760 mmHg.",1,"It falls with altitude."]]}
+];
+const $=s=>document.querySelector(s),app=$('#app');
+const sh=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let best={},S;
+try{best=JSON.parse(localStorage.getItem('sbeg103')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('sbeg103',JSON.stringify(best))}catch(e){}};
+
+function home(){
+  const c=(id,e,t,n,k,cls)=>`<button class="lc ${cls||''}" onclick="start('${id}')"><span class="em">${e}</span><span class="tx"><b>${t}</b><small>${n}</small></span><span class="bs">${best[id]!=null?'Best '+best[id]+'%':k+' Qs'}</span></button>`;
+  app.innerHTML=`<h1>SBEG103 Quiz</h1><p class="sub">Systems Physiology · pick a lecture or take the mixed quiz</p>`+c('all','🎯','All lectures mixed','50 MCQ + 30 True/False from all lectures',80,'all')+L.map(l=>c(l.id,l.e,l.t,l.n,l.q.length+l.f.length)).join('');
+  scrollTo(0,0);
+}
+function start(id){
+  const M=(x,l)=>({q:x[0],o:sh(x[1].map((t,i)=>({t,c:i==x[2]}))),e:x[3],l,k:'Multiple choice'}),T=(x,l)=>({q:x[0],o:[{t:'True',c:!!x[1]},{t:'False',c:!x[1]}],e:x[2],l,k:'True / False'});
+  let qs;
+  if(id=='all'){const m=[],f=[];L.forEach(l=>{l.q.forEach(x=>m.push(M(x,l.t)));l.f.forEach(x=>f.push(T(x,l.t)))});qs=[...sh(m).slice(0,50),...sh(f).slice(0,30)]}
+  else{const l=L.find(l=>l.id==id);qs=[...sh(l.q).map(x=>M(x)),...sh(l.f).map(x=>T(x))]}
+  S={id,i:0,s:0,w:[],qs};
+  ask();
+}
+function ask(){
+  const q=S.qs[S.i],n=S.qs.length;
+  app.innerHTML=`<div class="top"><button class="back" onclick="home()">← Home</button><span>${S.i+1} / ${n}</span></div><div class="pg"><i style="width:${S.i/n*100}%"></i></div><span class="tag">${q.l?q.l+' · ':''}${q.k}</span><h2>${q.q}</h2>${q.o.map((x,i)=>`<button class="op" onclick="pick(${i})">${x.t}</button>`).join('')}<div id="fb"></div>`;
+  scrollTo(0,0);
+}
+function pick(i){
+  const q=S.qs[S.i],ok=q.o[i].c,last=S.i==S.qs.length-1;
+  document.querySelectorAll('.op').forEach((b,j)=>{b.disabled=true;if(q.o[j].c)b.classList.add('ok');else if(j==i)b.classList.add('no')});
+  if(ok)S.s++;else S.w.push(q);
+  $('#fb').innerHTML=`<div class="fb ${ok?'g':'b'}"><b>${ok?'Correct ✓':'Not quite ✗'}</b><p>${q.e}</p></div><button class="btn" onclick="${last?'fin()':'nxt()'}">${last?'See results':'Next →'}</button>`;
+  $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function nxt(){S.i++;ask()}
+function fin(){
+  const n=S.qs.length,p=Math.round(S.s/n*100);
+  if(best[S.id]==null||p>best[S.id]){best[S.id]=p;save()}
+  const m=p>=90?'Outstanding! 🏆':p>=70?'Great work! 👏':p>=50?'Getting there. Review and retry 💪':'Keep going. Revisit the lecture and try again 📚';
+  app.innerHTML=`<div class="res"><div class="big">${S.s}/${n}</div><div class="pc">${p}%</div><p>${m}</p></div>`+(S.w.length?`<h3>Review your mistakes</h3>`+S.w.map(q=>`<div class="rv"><b>${q.q}</b><span>✓ ${q.o.find(x=>x.c).t}</span><small>${q.e}</small></div>`).join(''):'')+`<button class="btn" onclick="start('${S.id}')">Try again</button><button class="btn alt" onclick="home()">Home</button>`;
+  scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
