@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBEG103 Systems Physiology — Mock Final Exam Model 1 (Standard)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273549;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.14);
+    --red: #ef4444;
+    --red-bg: rgba(239, 68, 68, 0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Tahoma", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 80px;
+  }
+  /* Sticky Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; flex-direction: column; }
+  .brand h1 { font-size: 1.05rem; color: var(--accent); letter-spacing: 0.2px; }
+  .brand span { font-size: 0.78rem; color: var(--muted); }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .timer-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 10px;
+  }
+  .timer-display {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--amber);
+    min-width: 82px;
+    text-align: center;
+  }
+  .timer-display.urgent { color: var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+  .score-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .score-pill strong { color: var(--accent); }
+  .score-pill .total { color: var(--green); font-size: 0.95rem; }
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    transition: all 0.15s ease;
+  }
+  button:hover { border-color: var(--accent); background: #334155; }
+  button.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  button.primary:hover { background: #7dd3fc; }
+  button.success { background: var(--green); color: #052e16; border-color: var(--green); }
+  button.danger { background: transparent; color: var(--red); border-color: var(--red); }
+  button.danger:hover { background: var(--red-bg); }
+  .mode-toggle {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+  }
+  .mode-toggle button {
+    border: none;
+    background: transparent;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .mode-toggle button.active {
+    background: var(--accent-2);
+    color: #fff;
+  }
+  /* Main Container */
+  .container {
+    max-width: 980px;
+    margin: 24px auto;
+    padding: 0 18px;
+  }
+  .exam-header {
+    background: linear-gradient(135deg, #1e293b 0%, #172554 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    margin-bottom: 22px;
+  }
+  .exam-header h2 { font-size: 1.4rem; margin-bottom: 6px; color: #fff; }
+  .exam-header p { color: var(--muted); font-size: 0.92rem; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .meta-card {
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+  }
+  .meta-card span { display: block; color: var(--muted); font-size: 0.75rem; }
+  .meta-card strong { color: var(--accent); font-size: 0.95rem; }
+  /* Part Tabs */
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .nav-tabs button { padding: 8px 14px; font-size: 0.85rem; }
+  .nav-tabs button.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .section-banner {
+    background: var(--surface-2);
+    border-left: 4px solid var(--accent);
+    padding: 10px 16px;
+    border-radius: 8px;
+    margin: 24px 0 14px;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--accent);
+  }
+  /* MCQ Card */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s;
+  }
+  .q-card.correct-card { border-color: var(--green); }
+  .q-card.wrong-card { border-color: var(--red); }
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .q-num {
+    background: var(--surface-2);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.8rem;
+    padding: 2px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .q-stem { font-weight: 600; font-size: 0.98rem; flex: 1; }
+  .options { display: grid; gap: 8px; }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--text);
+    font-weight: 400;
+    font-size: 0.92rem;
+  }
+  .opt-btn:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+  .opt-btn.selected { border-color: var(--accent); background: rgba(56, 189, 248, 0.16); font-weight: 600; }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-bg); color: #dcfce7; font-weight: 600; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-bg); color: #fee2e2; }
+  .opt-letter {
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 22px;
+  }
+  .exp-box {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.65);
+    border-right: 4px solid var(--accent-2);
+    direction: rtl;
+    text-align: right;
+    font-size: 0.92rem;
+    color: #e2e8f0;
+    display: none;
+  }
+  .exp-box.show { display: block; }
+  /* Engineering Problem Card */
+  .prob-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  .prob-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .prob-header h3 { color: var(--accent); font-size: 1.08rem; }
+  .mark-badge {
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .prob-body p { margin-bottom: 10px; font-size: 0.95rem; }
+  .prob-body ul { margin: 8px 0 12px 22px; }
+  .prob-body li { margin-bottom: 6px; font-size: 0.94rem; }
+  .formula-box {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: "Cambria Math", "Consolas", monospace;
+    font-size: 0.95rem;
+    color: #bae6fd;
+    margin: 10px 0;
+    overflow-x: auto;
+  }
+  .prob-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(15, 23, 42, 0.55);
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+  }
+  .slider-wrap label { font-size: 0.84rem; color: var(--muted); }
+  .slider-wrap input[type="range"] { width: 130px; accent-color: var(--green); cursor: pointer; }
+  .slider-val { font-weight: 700; color: var(--green); min-width: 58px; text-align: center; font-size: 0.9rem; }
+  .sol-panel {
+    display: none;
+    margin-top: 16px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+  .sol-panel.show { display: block; }
+  .sol-panel h4 { color: var(--green); margin-bottom: 10px; font-size: 0.96rem; }
+  .sol-step { margin-bottom: 10px; font-size: 0.92rem; }
+  .sol-step code {
+    background: #1e293b;
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: #7dd3fc;
+    font-family: "Consolas", monospace;
+  }
+  .ar-note {
+    direction: rtl;
+    text-align: right;
+    background: rgba(129, 140, 248, 0.12);
+    border-right: 3px solid var(--accent-2);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: #e0e7ff;
+    margin-top: 8px;
+  }
+  /* Summary Banner */
+  .summary-box {
+    display: none;
+    background: linear-gradient(135deg, #064e3b 0%, #1e293b 100%);
+    border: 1px solid var(--green);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 22px 0;
+  }
+  .summary-box.show { display: block; }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .sum-stat {
+    background: rgba(15, 23, 42, 0.6);
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+  }
+  .sum-stat span { display: block; font-size: 0.78rem; color: var(--muted); }
+  .sum-stat strong { font-size: 1.3rem; color: #fff; }
+  .hidden { display: none !important; }
+  @media (max-width: 640px) {
+    .topbar { padding: 10px 12px; }
+    .prob-card, .q-card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <h1>SBEG103 Systems Physiology — Model 1 (Standard)</h1>
+    <span>SBME 30 • 2-Hour Final Exam Simulator • Total: 50 Marks</span>
+  </div>
+  <div class="controls">
+    <div class="timer-box">
+      <div id="timerDisplay" class="timer-display">02:00:00</div>
+      <button id="timerToggle" onclick="toggleTimer()">Start</button>
+      <button onclick="resetTimer()">Reset</button>
+    </div>
+    <div class="mode-toggle" title="Switch between Exam Mode and Instant Check Mode">
+      <button id="modeExamBtn" class="active" onclick="setMode('exam')">Exam Mode</button>
+      <button id="modeInstantBtn" onclick="setMode('instant')">Instant Check</button>
+    </div>
+    <div class="score-pill">
+      <span>Part I: <strong id="p1Score">0.0</strong>/25</span>
+      <span>Part II: <strong id="p2Score">0.0</strong>/25</span>
+      <span class="total">Total: <strong id="totalScore">0.0</strong>/50</span>
+    </div>
+    <button class="success" onclick="submitExam()">Submit Exam</button>
+    <button class="danger" onclick="resetAll()">Reset All</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="exam-header">
+    <h2>Cairo University — Faculty of Engineering (SBME 30)</h2>
+    <p>SBEG103 Systems Physiology • Mock Final Exam — Model 1 (Standard Level — نفس مستوى الفاينال السابق)</p>
+    <div class="meta-grid">
+      <div class="meta-card"><span>Duration</span><strong>2 Hours (120 min)</strong></div>
+      <div class="meta-card"><span>Total Marks</span><strong>50 Marks</strong></div>
+      <div class="meta-card"><span>Part I — Prof. Aliaa</span><strong>50 MCQs × 0.5 = 25 Marks</strong></div>
+      <div class="meta-card"><span>Part II — Prof. Manal</span><strong>6 Problems (4+4+4+4+4+5) = 25 Marks</strong></div>
+    </div>
+  </div>
+
+  <div id="summaryBox" class="summary-box">
+    <h3 style="color:#86efac;">Exam Results Summary — نتيجة الامتحان</h3>
+    <div class="summary-grid">
+      <div class="sum-stat"><span>Part I (MCQs)</span><strong id="sumP1">0.0 / 25</strong></div>
+      <div class="sum-stat"><span>Correct MCQs</span><strong id="sumCorrect">0 / 50</strong></div>
+      <div class="sum-stat"><span>Part II (Self-Graded)</span><strong id="sumP2">0.0 / 25</strong></div>
+      <div class="sum-stat"><span>Final Total Score</span><strong id="sumTotal" style="color:#4ade80;">0.0 / 50 (0%)</strong></div>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button id="tabAll" class="active" onclick="switchView('all')">All Exam (Part I + Part II)</button>
+    <button id="tabP1" onclick="switchView('p1')">Part I: 50 MCQs (25 Marks)</button>
+    <button id="tabP2" onclick="switchView('p2')">Part II: 6 Engineering Problems (25 Marks)</button>
+  </div>
+
+  <!-- PART I -->
+  <div id="part1Wrap">
+    <h2 style="margin: 12px 0 6px; color: #fff;">Part I — Multiple Choice Questions (Prof. Aliaa) — [25 Marks]</h2>
+    <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">
+      Choose the single best answer (0.5 mark each). Answered: <strong id="answeredCount" style="color:var(--accent);">0</strong> / 50
+    </p>
+    <div id="mcqContainer"></div>
+  </div>
+
+  <!-- PART II -->
+  <div id="part2Wrap" style="margin-top: 32px;">
+    <h2 style="margin: 12px 0 6px; color: #fff;">Part II — Engineering Problems (Prof. Manal) — [25 Marks]</h2>
+    <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 16px;">
+      Solve each problem on paper, then click <strong>"إظهار الحل النموذجي بالخطوات"</strong> to verify your solution and use the self-grade slider to add your Part II score (out of 25) to your Total Score out of 50!
+    </p>
+    <div id="problemsContainer"></div>
+  </div>
+</div>
+
+<script>
+const SECTIONS = [
+  { id: 1, title: "Section 1: Lecture 2 — Intro, Homeostasis, Body Fluids & Membrane Transport (Q1–Q8)" },
+  { id: 2, title: "Section 2: Lecture 3 — Neurophysiology: CNS/PNS, Receptors, AP & Myelin (Q9–Q16)" },
+  { id: 3, title: "Section 3: Lecture 5 — ANS, Brain Physiology, Plasticity & Muscle Physiology (Q17–Q24)" },
+  { id: 4, title: "Section 4: Lectures 7A & 7B — Musculoskeletal & Cardiovascular Systems (Q25–Q33)" },
+  { id: 5, title: "Section 5: Lecture 9 — Respiratory System (Q34–Q41)" },
+  { id: 6, title: "Section 6: Lecture 11 — Urinary / Renal System (Q42–Q50)" }
+];
+
+const MCQS = [
+  // Section 1: Lec 2 (8)
+  { id: 1, sec: 1, q: "In a biomechatronic analogy of the human body, which biological component corresponds to the \"Power Source\"?", opts: ["Skeleton and ligaments", "Metabolism", "Sensory receptors", "Blood vessels"], ans: 1, exp: "الأيض (Metabolism) هو مصدر الطاقة (Power source) في الجسم زي حرق البنزين في العربية." },
+  { id: 2, sec: 1, q: "Which of the following statements accurately defines homeostasis?", opts: ["Maintaining all physiological variables completely constant with zero fluctuation", "Amplifying deviations from the set point until a process ends", "Maintaining essential physiological variables within an appropriate range despite continuous disturbances", "Eliminating all metabolic inputs and outputs"], ans: 2, exp: "الـ Homeostasis تعني الحفاظ على المتغيرات داخل نطاق مناسب (appropriate range) وليس ثباتاً مطلقاً بدون تغير." },
+  { id: 3, sec: 1, q: "In a negative feedback control loop, the corrective feedback response (F_feedback) is mathematically represented as:", opts: ["F_feedback = +k · ΔV", "F_feedback = −k · ΔV", "F_feedback = ΔM_body", "F_feedback = 0"], ans: 1, exp: "التغذية الراجعة السلبية تعاكس الانحراف وتثبّت النظام، لذا معادلتها F_feedback = −k · ΔV." },
+  { id: 4, sec: 1, q: "Which physiological process is a classic example of positive feedback that requires an external stop signal?", opts: ["Regulation of body temperature by sweating", "Regulation of blood glucose by insulin", "Oxytocin-driven uterine contractions during childbirth", "Baroreflex regulation of arterial blood pressure"], ans: 2, exp: "انقباضات الولادة بهرمون Oxytocin (وتجلط الدم) مثالان على Positive feedback وتحتاج إشارة توقف خارجية." },
+  { id: 5, sec: 1, q: "Approximately what fraction of Total Body Water (TBW) is located inside the cells as Intracellular Fluid (ICF)?", opts: ["1/3 (~14 L in a 70-kg adult)", "2/3 (~28 L in a 70-kg adult)", "20% (~3 L in a 70-kg adult)", "80% (~11 L in a 70-kg adult)"], ans: 1, exp: "السائل داخل الخلايا (ICF) يمثل ثلثي سوائل الجسم (2/3 ≈ 28 لتر)، والـ ECF يمثل الثلث (1/3)." },
+  { id: 6, sec: 1, q: "Compared to Extracellular Fluid (ECF), Intracellular Fluid (ICF) has a markedly higher concentration of:", opts: ["Na⁺ and Cl⁻", "Ca²⁺ and Na⁺", "K⁺ and proteins", "Cl⁻ and bicarbonate"], ans: 2, exp: "الـ ICF عالي جداً في البوتاسيوم (K⁺) والبروتينات، عكس الـ ECF العالي في الصوديوم (Na⁺) والكلوريد (Cl⁻)." },
+  { id: 7, sec: 1, q: "Why does facilitated diffusion reach a maximum transport rate (saturation) at high solute concentrations?", opts: ["Because cellular ATP becomes completely depleted", "Because the number of membrane carrier/channel proteins is limited", "Because the lipid bilayer thickens with concentration", "Because osmosis reverses the direction of transport"], ans: 1, exp: "التشبّع (Saturation) في الانتشار الميسّر يحدث لأن عدد البروتينات الناقلة في الغشاء محدود (limited)." },
+  { id: 8, sec: 1, q: "When red blood cells are placed in a hypertonic solution (higher non-penetrating solute concentration outside than inside), water moves:", opts: ["Into the cells, causing them to swell and rupture", "Out of the cells, causing them to shrink (collapse)", "Equally in both directions with no net volume change", "Only via primary active transport"], ans: 1, exp: "في المحلول عالي التوترية (Hypertonic) الأملاح بالخارج أكثر، فيخرج الماء من الخلية وتنكمش (shrinks)." },
+
+  // Section 2: Lec 3 (8)
+  { id: 9, sec: 2, q: "Afferent nerves are best described as nerve fibers that:", opts: ["Carry motor commands from the CNS to skeletal muscles", "Carry sensory information from receptors toward the CNS", "Connect different cortical regions inside the brain", "Directly contract smooth muscle in the bladder"], ans: 1, exp: "الأعصاب الواردة (Afferent) تنقل الإشارات الحسية من المستقبلات إلى الجهاز العصبي المركزي (A = Arrives)." },
+  { id: 10, sec: 2, q: "Efferent nerves can best be described as:", opts: ["Connecting sensory receptors to the brain", "Carrying actuation/motor signals from the CNS to muscles and glands", "Sensing arterial blood pressure changes", "Filtering blood plasma in the kidneys"], ans: 1, exp: "الأعصاب الصادرة (Efferent) تنقل الأوامر الحركية (actuation) من الـ CNS إلى العضلات والغدد (E = Exits)." },
+  { id: 11, sec: 2, q: "Which specialized skin receptor is primarily responsible for detecting deep pressure and vibration through concentric layers (lamellae)?", opts: ["Meissner's corpuscle", "Pacinian corpuscle", "Photoreceptor", "Osmoreceptor"], ans: 1, exp: "جسيم باسيني (Pacinian corpuscle) ذو الطبقات الدائرية مسؤول عن استشعار الضغط العميق والاهتزاز." },
+  { id: 12, sec: 2, q: "Why is the sensory receptor area itself non-excitable (unable to generate an action potential directly)?", opts: ["So that it can discriminate between different intensities of stimuli via graded receptor potentials", "Because it lacks a phospholipid bilayer", "To prevent any sodium ions from entering the cell", "Because action potentials can only occur in the brain"], ans: 0, exp: "منطقة المستقبل Non-excitable عشان تقدر تفرّق بين شدة المؤثرات المختلفة عن طريق graded receptor potential." },
+  { id: 13, sec: 2, q: "Which region of a neuron acts as the \"trigger zone\" where graded inputs are summed to reach threshold (approximately −55 mV)?", opts: ["Myelin sheath", "Axon hillock", "Dendritic spine", "Epineurium"], ans: 1, exp: "هضبة المحور (Axon hillock) هي الـ trigger zone التي تجمع الإشارات؛ وإذا وصلت لـ −55 mV تبدأ الـ AP." },
+  { id: 14, sec: 2, q: "During the rising (depolarization) phase of an action potential, membrane voltage becomes positive primarily due to:", opts: ["Rapid efflux of K⁺ ions", "Rapid influx of Na⁺ ions through voltage-gated channels", "Active pumping by the Na⁺/K⁺ ATPase", "Closure of all ion channels"], ans: 1, exp: "مرحلة الصعود (Depolarization) سببها الدخول السريع لأيونات الصوديوم (Na⁺ influx) عبر القنوات المبوبة بالجهد." },
+  { id: 15, sec: 2, q: "A myelinated axon conducts action potentials much faster than an unmyelinated axon of the same size mainly because the myelin sheath provides:", opts: ["Low membrane resistance and high capacitance", "High membrane resistance and low capacitance", "Low membrane resistance and low capacitance", "High membrane resistance and high capacitance"], ans: 1, exp: "غلاف المايلين يعمل كعازل يرفع مقاومة الغشاء (High resistance) ويقلل سعته (Low capacitance) فيسرّع الـ AP." },
+  { id: 16, sec: 2, q: "Which connective tissue layer wraps around a bundle of axons (fascicle) inside a peripheral nerve?", opts: ["Endoneurium", "Perineurium", "Epineurium", "Perimysium"], ans: 1, exp: "الـ Perineurium يغلف حزمة المحاور (fascicle)، بينما Endoneurium حول المحور و Epineurium حول العصب كله." },
+
+  // Section 3: Lec 5 (8)
+  { id: 17, sec: 3, q: "Which branch of the autonomic nervous system is responsible for increasing heart rate and dilating airways during stress (\"fight or flight\")?", opts: ["Parasympathetic nervous system", "Sympathetic nervous system", "Somatic motor system", "Enteric sensory system"], ans: 1, exp: "الجهاز السمبثاوي (Sympathetic — الكر والفر) يرفع نبضات القلب ويوسع الشعب الهوائية وقت التوتر." },
+  { id: 18, sec: 3, q: "Heart Rate Variability (HRV) is a widely used physiological biomarker primarily to evaluate:", opts: ["Skeletal muscle cross-sectional area", "Autonomic balance (sympathetic vs. parasympathetic activity)", "Glomerular filtration rate", "Lung residual volume"], ans: 1, exp: "التباين بين ضربات القلب (HRV) هو المقياس الأساسي لتقييم التوازن اللاإرادي (Autonomic balance)." },
+  { id: 19, sec: 3, q: "What is the primary role of white matter in the brain?", opts: ["Generating conscious thoughts in isolation", "Connecting different processing regions of the brain", "Producing cerebrospinal fluid", "Controlling spinal reflexes without axons"], ans: 1, exp: "المادة البيضاء (White matter) عبارة عن مسارات محاور تربط مناطق المعالجة المختلفة في المخ ببعضها." },
+  { id: 20, sec: 3, q: "If the medulla oblongata in the brainstem is injured, which of the following would be most directly affected?", opts: ["Voluntary fine finger movement only", "Vital autonomic functions such as breathing and cardiovascular control", "Color vision in the occipital lobe", "Storage of calcium in long bones"], ans: 1, exp: "النخاع المستطيل (Medulla oblongata) يتحكم في الوظائف الحيوية اللاإرادية مثل التنفس والقلب والأوعية." },
+  { id: 21, sec: 3, q: "After a stroke, if an undamaged region of the brain takes over a function previously performed by the injured area, this is an example of:", opts: ["Functional plasticity", "Negative bone remodeling", "Saltatory conduction", "Isometric contraction"], ans: 0, exp: "انتقال الوظيفة من منطقة مصابة (بعد الجلطة) لمنطقة سليمة في المخ يسمى المرونة الوظيفية (Functional plasticity)." },
+  { id: 22, sec: 3, q: "Which type of muscle tissue is involuntary and non-striated, forming the walls of internal organs such as the urinary bladder?", opts: ["Skeletal muscle", "Cardiac muscle", "Smooth muscle", "Striated voluntary muscle"], ans: 2, exp: "العضلات الملساء (Smooth muscle) لا إرادية وغير مخططة وتكوّن جدران الأعضاء الداخلية كالمثانة." },
+  { id: 23, sec: 3, q: "During an eccentric muscle contraction (such as slowly lowering a heavy weight), the active muscle:", opts: ["Shortens while generating positive mechanical work", "Remains at constant length with zero joint rotation", "Lengthens while active to control or decelerate the load (negative mechanical work)", "Completely relaxes with zero cross-bridge attachment"], ans: 2, exp: "في الانقباض التطويلي (Eccentric) تطول العضلة وهي نشطة للتحكم في الحمل وتبطيئه (شغل ميكانيكي سالب)." },
+  { id: 24, sec: 3, q: "According to the force–velocity relationship of skeletal muscle, the highest contractile force is achieved when shortening velocity is:", opts: ["At its maximum (v_max)", "Zero (isometric condition)", "Half of maximum velocity", "Infinite"], ans: 1, exp: "في علاقة القوة بالسرعة، أعلى قوة انقباض تكون عند السرعة تساوي صفر (Isometric condition)." },
+
+  // Section 4: Lec 7A & 7B (9)
+  { id: 25, sec: 4, q: "Which connective tissue is completely avascular (lacks blood vessels) and contains chondrocytes embedded in a Collagen type II matrix?", opts: ["Compact bone", "Cartilage", "Skeletal muscle", "Periosteum"], ans: 1, exp: "الغضروف (Cartilage) نسيج لا وعائي (Avascular) خلاياه Chondrocytes وبروتينه الأساسي Collagen type II." },
+  { id: 26, sec: 4, q: "According to Wolff's Law, osteoporosis occurs when negative bone remodeling causes:", opts: ["Bone formation (osteoblasts) to exceed bone resorption (osteoclasts)", "Bone resorption (osteoclasts) to exceed bone formation (osteoblasts)", "Collagen type II to replace hydroxyapatite", "Tendons to lose their crimps"], ans: 1, exp: "هشاشة العظام (Osteoporosis) تحدث عند زيادة الهدم (Osteoclasts / resorption) عن البناء (Osteoblasts)." },
+  { id: 27, sec: 4, q: "Which type of diarthrotic (synovial) joint allows rotation ONLY, such as the atlantoaxial (C1–C2) joint?", opts: ["Hinge joint", "Saddle joint", "Pivot joint", "Ball-and-socket joint"], ans: 2, exp: "المفصل المحوري (Pivot joint) مثل C1–C2 يسمح بالدوران فقط (rotation only)." },
+  { id: 28, sec: 4, q: "Where is the sinoatrial (SA) node — the heart's natural pacemaker — anatomically located?", opts: ["Left atrium", "Upper right atrium", "Left ventricle", "Interventricular septum"], ans: 1, exp: "العقدة الجيب أذينية (SA node) — منظم القلب الطبيعي — تقع في أعلى الأذين الأيمن (Upper right atrium)." },
+  { id: 29, sec: 4, q: "What causes the first heart sound (S1) at the beginning of ventricular systole?", opts: ["Closure of the semilunar (aortic and pulmonary) valves", "Closure of the atrioventricular (tricuspid and mitral) valves", "Rapid opening of the aortic valve", "Depolarization of the SA node"], ans: 1, exp: "الصوت القلبي الأول (S1) ينتج عن غلق الصمامات الأذينية البطينية (AV valves) في بداية الانقباض (Systole)." },
+  { id: 30, sec: 4, q: "Why does the AV node introduce an electrical delay of approximately 0.1 seconds?", opts: ["To allow the atria to finish emptying blood into the ventricles before ventricular contraction", "To reduce the velocity of blood flow in the aorta", "To prevent the T wave from appearing on the ECG", "To stop parasympathetic signals from reaching the heart"], ans: 0, exp: "تأخير الـ AV node (0.1 ثانية) يعطي الأذينين وقتاً كافياً لتفريغ الدم بالكامل في البطينين قبل انقباضهما." },
+  { id: 31, sec: 4, q: "According to the Frank–Starling law of the heart (an intrinsic local control mechanism), increased venous return causes:", opts: ["Greater myocardial stretch (preload), stronger contraction, and increased stroke volume", "Shorter sarcomeres and decreased cardiac output", "Immediate parasympathetic inhibition of the ventricles", "Complete closure of the gap junctions"], ans: 0, exp: "قانون Frank–Starling تحكم محلي: زيادة العائد الوريدي ← تمدد أكبر (Preload) ← انقباض أقوى ← زيادة SV." },
+  { id: 32, sec: 4, q: "On a standard electrocardiogram (ECG), the QRS complex represents:", opts: ["Atrial depolarization", "Ventricular depolarization", "Ventricular repolarization", "Atrial repolarization"], ans: 1, exp: "مركب QRS في رسم القلب يمثل إزالة استقطاب البطينين (Ventricular depolarization)." },
+  { id: 33, sec: 4, q: "What is the fundamental measurement difference between an ECG and a smartwatch optical PPG (photoplethysmography) sensor?", opts: ["ECG records electrical activity of the heart, whereas PPG uses light to detect blood volume changes in skin vessels", "ECG uses infrared light, whereas PPG records electrical currents", "ECG measures blood pressure directly, whereas PPG measures heart sounds", "Both ECG and PPG measure the exact same electrical signal"], ans: 0, exp: "الـ ECG يقيس النشاط الكهربي للقلب، بينما الـ PPG مستشعر ضوئي يقيس تغير حجم الدم في أوعية الجلد." },
+
+  // Section 5: Lec 9 (8)
+  { id: 34, sec: 5, q: "The heart and the diaphragm are similar in a biomechatronic model because both function as:", opts: ["Sensors", "Controllers", "Actuators", "Filters"], ans: 2, exp: "القلب والحجاب الحاجز كلاهما عضلات منفذة للحركة الميكانيكية، أي Actuators في النموذج الهندسي." },
+  { id: 35, sec: 5, q: "Which flap-like structure closes over the glottis during swallowing to prevent food from entering the trachea?", opts: ["Pharynx", "Epiglottis", "Pleura", "Alveolar sac"], ans: 1, exp: "لسان المزمار (Epiglottis) غطاء يغلق مدخل الحنجرة أثناء البلع لمنع دخول الطعام إلى القصبة الهوائية." },
+  { id: 36, sec: 5, q: "Quiet expiration at rest is normally a:", opts: ["Passive process driven by the elastic recoil of the lungs and chest wall", "Active process driven by contraction of the diaphragm", "Active process driven by contraction of external intercostal muscles", "Passive process driven by surfactant destruction"], ans: 0, exp: "الزفير الهادئ عملية سلبية (Passive) تعتمد على الارتداد المرن (Elastic recoil) للرئة وجدار الصدر." },
+  { id: 37, sec: 5, q: "According to Poiseuille's law (R ∝ 1/r⁴), if bronchoconstriction reduces an airway's radius to one-half of its normal value, airway resistance increases by a factor of:", opts: ["2", "4", "8", "16"], ans: 3, exp: "حسب قانون Poiseuille (R ∝ 1/r⁴)، تقليل نصف القطر للنصف يزيد المقاومة 2⁴ = 16 ضعفاً." },
+  { id: 38, sec: 5, q: "What is the primary physiological role of pulmonary surfactant in the alveoli?", opts: ["To increase alveolar surface tension", "To lower alveolar surface tension and prevent alveolar collapse (atelectasis)", "To transport carbon dioxide in plasma", "To contract the bronchioles during inspiration"], ans: 1, exp: "الـ Surfactant يخفض التوتر السطحي في الحويصلات ويمنع انهيارها وانكماشها (Atelectasis)." },
+  { id: 39, sec: 5, q: "Under normal resting conditions, the major chemical drive to breathing (~70%) is detected by central chemoreceptors in the medulla responding to:", opts: ["Arterial O₂ drops directly", "CO₂-driven changes in H⁺ concentration in the cerebrospinal fluid (CSF)", "Stretch of the diaphragm muscle", "Blood glucose levels"], ans: 1, exp: "المحرك الأساسي للتنفس في الراحة (~70%) هو المستقبلات الكيميائية المركزية بالـ Medulla استجابةً لـ CO₂ (H⁺ في الـ CSF)." },
+  { id: 40, sec: 5, q: "Which lung volume CANNOT be measured directly using simple spirometry?", opts: ["Tidal Volume (TV)", "Inspiratory Reserve Volume (IRV)", "Expiratory Reserve Volume (ERV)", "Residual Volume (RV)"], ans: 3, exp: "الحجم المتبقي (Residual Volume) لا يخرج من الرئة أبداً فلا يمكن قياسه بالـ Spirometry (يُقاس بالـ Plethysmography)." },
+  { id: 41, sec: 5, q: "Pulse oximetry (SpO₂) uses red and infrared light to non-invasively estimate arterial oxygen saturation, but it does NOT directly measure:", opts: ["Heart rate", "Arterial PaCO₂ or alveolar ventilation", "Pulsatile blood absorption", "Oxyhaemoglobin saturation percentage"], ans: 1, exp: "الـ Pulse oximeter يقيس تشبع الأكسجين (SpO₂) بالضوء، لكنه لا يقيس PaCO₂ ولا جودة التهوية." },
+
+  // Section 6: Lec 11 (9)
+  { id: 42, sec: 6, q: "In the biomechatronic analogy of the urinary system, the ureters play the role of:", opts: ["Storage reservoirs", "Filters", "Conduits (pipelines)", "Central processing units"], ans: 2, exp: "الحالبان (Ureters) يقومان بدور أنابيب التوصيل (Conduits) لنقل البول من الكلية للمثانة بالحركة الدودية." },
+  { id: 43, sec: 6, q: "The wall of the urinary bladder (detrusor muscle) is composed of:", opts: ["Smooth muscle", "Cardiac muscle", "Skeletal striated muscle", "Dense ligaments"], ans: 0, exp: "جدار المثانة (عضلة الـ Detrusor) يتكون من عضلات ملساء لا إرادية (Smooth muscle)." },
+  { id: 44, sec: 6, q: "What is the primary role of Bowman's capsule (together with the glomerulus) in the nephron?", opts: ["Urine storage", "Filtration of blood plasma", "Active secretion of large proteins", "Peristaltic transport to the bladder"], ans: 1, exp: "محفظة بومان (Bowman's capsule) مع الكبيبة وظيفتها الأساسية هي ترشيح البلازما (Filtration)." },
+  { id: 45, sec: 6, q: "Approximately what percentage of the ~180 L/day of glomerular filtrate is reabsorbed back into the bloodstream?", opts: ["10%", "50%", "75%", "99%"], ans: 3, exp: "يُعاد امتصاص حوالي 99% من السائل المرشّح (~180 لتر/يوم) ليتبقى 1–2 لتر بول يومياً فقط." },
+  { id: 46, sec: 6, q: "Which hormone secreted by the kidneys stimulates the bone marrow to produce red blood cells (RBCs)?", opts: ["Renin", "Erythropoietin (EPO)", "Aldosterone", "Oxytocin"], ans: 1, exp: "هرمون Erythropoietin (EPO) تفرزه الكلية لتحفيز نخاع العظم على إنتاج كرات الدم الحمراء (RBCs)." },
+  { id: 47, sec: 6, q: "Which hormone acts on the renal collecting duct to make it permeable to water, thereby conserving water and concentrating urine?", opts: ["Antidiuretic hormone (ADH)", "Insulin", "Norepinephrine", "Acetylcholine"], ans: 0, exp: "هرمون ADH يجعل القناة الجامعة (Collecting duct) منفذة للماء فيزيد امتصاصه ويركز البول." },
+  { id: 48, sec: 6, q: "In the neural control of micturition, which nerve provides parasympathetic stimulation (via ACh/ATP) to contract the detrusor muscle during voiding?", opts: ["Hypogastric nerve", "Pelvic nerve", "Pudendal nerve", "Vagus nerve"], ans: 1, exp: "العصب الحوضي (Pelvic nerve — باراسمبثاوي) يقبض عضلة الـ Detrusor لإتمام عملية التبول (Voiding)." },
+  { id: 49, sec: 6, q: "Which physical law governs wall tension in the urinary bladder as it fills with urine?", opts: ["Fick's law", "Nernst equation", "Laplace's law", "Ohm's law"], ans: 2, exp: "قانون لابلاس (Laplace's law) هو الذي يصف توتر جدار المثانة (Bladder wall tension)." },
+  { id: 50, sec: 6, q: "Which antimicrobial nanocoating is applied to smart urinary catheters to provide a \"self-sterilizing\" effect under UV light?", opts: ["Calcium phosphate (hydroxyapatite)", "Titanium dioxide (TiO₂)", "Silicone oil", "Hemoglobin gel"], ans: 1, exp: "طلاء ثاني أكسيد التيتانيوم النانوي (TiO₂) يمنح القساطر الذكية خاصية التعقيم الذاتي تحت الأشعة فوق البنفسجية." }
+];
+
+const PROBLEMS = [
+  {
+    id: 1,
+    title: "Problem 1 — Cellular Homeostasis (Indicator Dilution & Blood Volume)",
+    maxMarks: 4,
+    body: `
+      <p>A 65-kg adult patient is injected intravenously with <strong>3 mL</strong> of an Evans' Blue Dye solution at a concentration of <strong>4 mg/mL</strong>. Evans' Blue Dye binds tightly to plasma albumin and remains strictly confined to the plasma compartment. After 10 minutes of uniform mixing (assuming no dye loss), a blood sample shows a plasma dye concentration of <strong>0.4 mg/dL</strong> (i.e., 0.4 mg per 100 mL of plasma). The patient's hematocrit (<strong>Hct</strong>) is <strong>0.44</strong>.</p>
+      <ul>
+        <li><strong>(a)</strong> Calculate the total mass of Evans' Blue Dye injected (in mg). <em>(1 Mark)</em></li>
+        <li><strong>(b)</strong> Calculate the patient's plasma volume (V<sub>p</sub>) in both <strong>L</strong> and <strong>mL</strong>. <em>(1.5 Marks)</em></li>
+        <li><strong>(c)</strong> Calculate the patient's total blood volume (V<sub>b</sub>) in <strong>L</strong>. <em>(1.5 Marks)</em></li>
+      </ul>
+    `,
+    solution: `
+      <div class="sol-step"><strong>(a) Total mass of dye injected (1 Mark):</strong><br>
+      <code>m_dye = V_inj × C_inj = 3 mL × 4 mg/mL = 12 mg</code></div>
+      <div class="sol-step"><strong>(b) Plasma volume V<sub>p</sub> (1.5 Marks):</strong><br>
+      Convert 0.4 mg/dL to mg/L (1 L = 10 dL): <code>C_plasma = 0.4 × 10 = 4.0 mg/L</code> (or 0.004 mg/mL).<br>
+      <code>V_p = m_dye / C_plasma = 12 mg / 4.0 mg/L = 3.00 L = 3000 mL</code></div>
+      <div class="sol-step"><strong>(c) Total blood volume V<sub>b</sub> (1.5 Marks):</strong><br>
+      <code>V_b = V_p / (1 − Hct) = 3.00 L / (1 − 0.44) = 3.00 / 0.56 = 5.36 L</code> (5.357 L)</div>
+      <div class="ar-note">💡 ملاحظة: خلي بالك دايماً من تحويل mg/dL (اللي هي mg%) إلى mg/L بالضرب في 10 أو إلى mg/mL بالقسمة على 100!</div>
+    `
+  },
+  {
+    id: 2,
+    title: "Problem 2 — Nervous System (Nernst Potentials & Chord Conductance)",
+    maxMarks: 4,
+    body: `
+      <p>An excitable cell membrane at body temperature (37 °C) is permeable only to Na⁺ and K⁺ with:<br>
+      <strong>[Na⁺]<sub>o</sub> = 140 mM</strong>, <strong>[Na⁺]<sub>i</sub> = 14 mM</strong> &nbsp;|&nbsp; <strong>[K⁺]<sub>o</sub> = 4.5 mM</strong>, <strong>[K⁺]<sub>i</sub> = 150 mM</strong>.</p>
+      <div class="formula-box">Nernst Equation at 37 °C: &nbsp; E_X = (61.5 / z) · log₁₀([X]_o / [X]_i) mV</div>
+      <ul>
+        <li><strong>(a)</strong> Calculate the Nernst equilibrium potential for sodium (E<sub>Na</sub>) in mV. <em>(1 Mark)</em></li>
+        <li><strong>(b)</strong> Calculate the Nernst equilibrium potential for potassium (E<sub>K</sub>) in mV. <em>(1 Mark)</em></li>
+        <li><strong>(c)</strong> At rest, g<sub>K</sub> = 20 g<sub>Na</sub>. Calculate the resting membrane potential (E<sub>m</sub>) in mV using the <strong>chord conductance equation</strong>. <em>(2 Marks)</em></li>
+      </ul>
+    `,
+    solution: `
+      <div class="sol-step"><strong>(a) E<sub>Na</sub> (1 Mark):</strong><br>
+      <code>E_Na = (61.5 / +1) · log₁₀(140 / 14) = 61.5 × log₁₀(10) = +61.50 mV</code></div>
+      <div class="sol-step"><strong>(b) E<sub>K</sub> (1 Mark):</strong><br>
+      <code>E_K = (61.5 / +1) · log₁₀(4.5 / 150) = 61.5 × (−1.52288) = −93.66 mV</code></div>
+      <div class="sol-step"><strong>(c) Resting membrane potential E<sub>m</sub> (2 Marks):</strong><br>
+      <code>E_m = (g_K · E_K + g_Na · E_Na) / (g_K + g_Na)</code><br>
+      Substitute g<sub>K</sub> = 20 g<sub>Na</sub>: <code>E_m = (20 × (−93.657) + 1 × 61.50) / 21 = −1811.64 / 21 = −86.27 mV</code></div>
+      <div class="ar-note">💡 ملاحظة: لأن موصلية البوتاسيوم أكبر 20 مرة من الصوديوم في الراحة، جهد الراحة E_m قريب جداً من E_K (−86.27 mV).</div>
+    `
+  },
+  {
+    id: 3,
+    title: "Problem 3 — Muscle Physiology (Lever Mechanics & Fiber Recruitment)",
+    maxMarks: 4,
+    body: `
+      <ul>
+        <li><strong>(a) Biceps Lever Mechanics:</strong> A person's biceps muscle inserts <strong>4.5 cm</strong> from the elbow joint, and the distance from the elbow joint to the center of the hand is <strong>31.5 cm</strong>. Assuming a horizontal forearm and neglecting forearm weight, calculate the force (in N) the biceps must generate to hold a <strong>6 kg</strong> dumbbell statically in the hand (g = 9.81 m/s²). <em>(1.5 Marks)</em></li>
+        <li><strong>(b) Parallel-Fiber Muscle Architecture & Recruitment:</strong> Consider a skeletal muscle with fibers aligned parallel to the tendon (θ = 0°), total volume <strong>30 cm³</strong>, fiber length <strong>10 cm</strong>, and maximum specific tension <strong>25 N/cm²</strong>:
+          <ul>
+            <li><strong>(i)</strong> Calculate the physiological cross-sectional area (PCSA, in cm²) and the maximum force (F<sub>max</sub>, in N). <em>(1.5 Marks)</em></li>
+            <li><strong>(ii)</strong> If partial recruitment activates <strong>20%</strong> of the fibers (equal size), how much force (in N) does the muscle generate? <em>(1 Mark)</em></li>
+          </ul>
+        </li>
+      </ul>
+    `,
+    solution: `
+      <div class="sol-step"><strong>(a) Biceps Force (1.5 Marks):</strong><br>
+      <code>F_load = m · g = 6 × 9.81 = 58.86 N</code><br>
+      Moment equilibrium: <code>F_biceps × 4.5 = 58.86 × 31.5</code> ⇒ <code>F_biceps = 58.86 × 7 = 412.02 N</code></div>
+      <div class="sol-step"><strong>(b-i) PCSA and F<sub>max</sub> (1.5 Marks):</strong><br>
+      <code>PCSA = Volume / Fiber Length = 30 cm³ / 10 cm = 3.00 cm²</code><br>
+      <code>F_max = PCSA × σ_max = 3.00 cm² × 25 N/cm² = 75.00 N</code></div>
+      <div class="sol-step"><strong>(b-ii) Force at 20% Recruitment (1 Mark):</strong><br>
+      <code>F_20% = 0.20 × 75.00 N = 15.00 N</code></div>
+      <div class="ar-note">💡 ملاحظة: ذراع القوة (4.5 cm) أقصر 7 مرات من ذراع الحمل (31.5 cm)، فعضلة الـ Biceps تبذل 7 أضعاف وزن الدامبل!</div>
+    `
+  },
+  {
+    id: 4,
+    title: "Problem 4 — Cardiovascular System (Fick's Principle, Hemodynamics & TPR)",
+    maxMarks: 4,
+    body: `
+      <p>A resting patient has oxygen consumption <strong>V̇<sub>O₂</sub> = 240 mL O₂/min</strong>, arterial oxygen content <strong>[O₂]<sub>a</sub> = 0.20 mL O₂/mL blood</strong>, mixed venous oxygen content <strong>[O₂]<sub>v</sub> = 0.15 mL O₂/mL blood</strong>, heart rate <strong>HR = 75 beats/min</strong>, and arterial blood pressure <strong>126/78 mmHg</strong>.</p>
+      <ul>
+        <li><strong>(a)</strong> Using Fick's principle, calculate Cardiac Output (CO) in <strong>L/min</strong> and Stroke Volume (SV) in <strong>mL/beat</strong>. <em>(1.5 Marks)</em></li>
+        <li><strong>(b)</strong> Calculate Pulse Pressure (PP) and Mean Arterial Pressure (MAP = P<sub>dia</sub> + PP/3) in <strong>mmHg</strong>. <em>(1.5 Marks)</em></li>
+        <li><strong>(c)</strong> Calculate Total Peripheral Resistance (TPR) in <strong>PRU</strong> (mmHg / (L/min)), assuming P<sub>v</sub> ≈ 0 mmHg. <em>(1 Mark)</em></li>
+      </ul>
+    `,
+    solution: `
+      <div class="sol-step"><strong>(a) CO & SV (1.5 Marks):</strong><br>
+      <code>CO = V̇_O₂ / ([O₂]_a − [O₂]_v) = 240 / (0.20 − 0.15) = 240 / 0.05 = 4800 mL/min = 4.80 L/min</code><br>
+      <code>SV = CO / HR = 4800 mL/min / 75 bpm = 64.00 mL/beat</code></div>
+      <div class="sol-step"><strong>(b) PP & MAP (1.5 Marks):</strong><br>
+      <code>PP = 126 − 78 = 48 mmHg</code><br>
+      <code>MAP = 78 + (48 / 3) = 78 + 16 = 94 mmHg</code></div>
+      <div class="sol-step"><strong>(c) TPR in PRU (1 Mark):</strong><br>
+      <code>TPR = MAP / CO = 94 mmHg / 4.80 L/min = 19.58 PRU</code></div>
+      <div class="ar-note">💡 ملاحظة: كل القيم الناتجة طبيعية جداً لشخص بالغ في حالة الراحة (CO ≈ 5 L/min، MAP ≈ 93 mmHg، TPR ≈ 20 PRU).</div>
+    `
+  },
+  {
+    id: 5,
+    title: "Problem 5 — Respiratory System (Spirometry, Alveolar Ventilation & P_A,CO₂)",
+    maxMarks: 4,
+    body: `
+      <p>Spirometry and respiratory measurements for an adult patient give:<br>
+      <strong>TV = 500 mL</strong>, <strong>IRV = 2.8 L</strong>, <strong>ERV = 1.1 L</strong>, <strong>f = 14 breaths/min</strong>, <strong>V<sub>D</sub> = 150 mL</strong>, and <strong>V̇<sub>CO₂</sub> = 220 mL/min</strong>.</p>
+      <ul>
+        <li><strong>(a)</strong> Calculate the Vital Capacity (VC) in <strong>L</strong>. <em>(1 Mark)</em></li>
+        <li><strong>(b)</strong> Calculate the Minute Ventilation (V̇<sub>E</sub>) and Alveolar Ventilation (V̇<sub>A</sub>) in <strong>L/min</strong>. <em>(1.5 Marks)</em></li>
+        <li><strong>(c)</strong> Calculate the alveolar partial pressure of CO₂ (P<sub>A,CO₂</sub>) in <strong>mmHg</strong> using <code>P_A,CO₂ = (V̇_CO₂ / V̇_A) × 863 mmHg</code>. <em>(1.5 Marks)</em></li>
+      </ul>
+    `,
+    solution: `
+      <div class="sol-step"><strong>(a) Vital Capacity VC (1 Mark):</strong><br>
+      <code>VC = TV + IRV + ERV = 0.5 + 2.8 + 1.1 = 4.40 L</code></div>
+      <div class="sol-step"><strong>(b) V̇<sub>E</sub> & V̇<sub>A</sub> (1.5 Marks):</strong><br>
+      <code>V̇_E = f × TV = 14 × 0.50 L = 7.00 L/min</code><br>
+      <code>V̇_A = f × (TV − V_D) = 14 × (0.50 − 0.15) = 14 × 0.35 = 4.90 L/min</code></div>
+      <div class="sol-step"><strong>(c) Alveolar P<sub>A,CO₂</sub> (1.5 Marks):</strong><br>
+      Convert V̇<sub>CO₂</sub> = 220 mL/min = 0.220 L/min (consistent units!):<br>
+      <code>P_A,CO₂ = (0.220 / 4.90) × 863 = 0.044898 × 863 = 38.75 mmHg</code></div>
+      <div class="ar-note">💡 ملاحظة: أهم تركة هنا توحيد الوحدات قبل القسمة (L/min على L/min أو mL/min على mL/min)، والنتيجة قريبة جداً من الطبيعي (40 mmHg).</div>
+    `
+  },
+  {
+    id: 6,
+    title: "Problem 6 — Urinary / Renal System (Clearance, GFR, ERPF, RBF & FF)",
+    maxMarks: 5,
+    body: `
+      <p>A patient is infused with inulin and PAH to evaluate renal function. Urine flow rate is <strong>V<sub>u</sub> = 1.5 mL/min</strong> and hematocrit is <strong>Hct = 0.45</strong>:<br>
+      <strong>[Inulin]<sub>u</sub> = 80 mg/mL</strong>, <strong>[Inulin]<sub>p</sub> = 1.0 mg/mL</strong> &nbsp;|&nbsp; <strong>[PAH]<sub>u</sub> = 40 mg/mL</strong>, <strong>[PAH]<sub>p</sub> = 0.10 mg/mL</strong>.</p>
+      <ul>
+        <li><strong>(a)</strong> Calculate the Glomerular Filtration Rate (GFR = C<sub>inulin</sub>) in <strong>mL/min</strong>. <em>(1.5 Marks)</em></li>
+        <li><strong>(b)</strong> Calculate the Effective Renal Plasma Flow (ERPF = C<sub>PAH</sub>) in <strong>mL/min</strong>. <em>(1.5 Marks)</em></li>
+        <li><strong>(c)</strong> Calculate the Renal Blood Flow (RBF) in <strong>mL/min</strong> and the Filtration Fraction (FF, as a decimal and percentage). <em>(2 Marks)</em></li>
+      </ul>
+    `,
+    solution: `
+      <div class="sol-step"><strong>(a) GFR = C<sub>inulin</sub> (1.5 Marks):</strong><br>
+      <code>GFR = ([Inulin]_u × V_u) / [Inulin]_p = (80 × 1.5) / 1.0 = 120.0 mL/min</code></div>
+      <div class="sol-step"><strong>(b) ERPF = C<sub>PAH</sub> (1.5 Marks):</strong><br>
+      <code>ERPF = ([PAH]_u × V_u) / [PAH]_p = (40 × 1.5) / 0.10 = 60 / 0.10 = 600.0 mL/min</code></div>
+      <div class="sol-step"><strong>(c) RBF & Filtration Fraction (2 Marks):</strong><br>
+      <code>RBF = ERPF / (1 − Hct) = 600.0 / (1 − 0.45) = 600.0 / 0.55 = 1090.91 mL/min</code> (≈ 1.09 L/min)<br>
+      <code>FF = GFR / ERPF = 120.0 / 600.0 = 0.20 = 20%</code></div>
+      <div class="ar-note">💡 ملاحظة: تذكر دايماً إن FF هي نسبة الـ GFR إلى تدفق البلازما (ERPF) وليس الدم الكلي (RBF)، والنسبة الطبيعية حوالي 20%.</div>
+    `
+  }
+];
+
+let mode = 'exam'; // 'exam' or 'instant'
+let submitted = false;
+const userAnswers = {}; // qId -> optIndex
+const probGrades = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+
+// Timer state (2 hours = 7200 sec)
+let remainingSec = 7200;
+let timerInterval = null;
+
+function formatTime(s) {
+  const hrs = String(Math.floor(s / 3600)).padStart(2, '0');
+  const mins = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const secs = String(s % 60).padStart(2, '0');
+  return `${hrs}:${mins}:${secs}`;
+}
+
+function updateTimerUI() {
+  const el = document.getElementById('timerDisplay');
+  el.textContent = formatTime(remainingSec);
+  el.classList.toggle('urgent', remainingSec <= 600);
+}
+
+function toggleTimer() {
+  const btn = document.getElementById('timerToggle');
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    btn.textContent = 'Resume';
+  } else {
+    timerInterval = setInterval(() => {
+      if (remainingSec > 0) {
+        remainingSec--;
+        updateTimerUI();
+      } else {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Time Up';
+        submitExam();
+      }
+    }, 1000);
+    btn.textContent = 'Pause';
+  }
+}
+
+function resetTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  remainingSec = 7200;
+  document.getElementById('timerToggle').textContent = 'Start';
+  updateTimerUI();
+}
+
+function setMode(newMode) {
+  mode = newMode;
+  document.getElementById('modeExamBtn').classList.toggle('active', mode === 'exam');
+  document.getElementById('modeInstantBtn').classList.toggle('active', mode === 'instant');
+  renderMCQs();
+  updateScores();
+}
+
+function switchView(view) {
+  document.getElementById('tabAll').classList.toggle('active', view === 'all');
+  document.getElementById('tabP1').classList.toggle('active', view === 'p1');
+  document.getElementById('tabP2').classList.toggle('active', view === 'p2');
+  document.getElementById('part1Wrap').classList.toggle('hidden', view === 'p2');
+  document.getElementById('part2Wrap').classList.toggle('hidden', view === 'p1');
+}
+
+function selectOption(qId, optIdx) {
+  if (submitted && mode === 'exam') return;
+  userAnswers[qId] = optIdx;
+  renderSingleMCQ(qId);
+  updateScores();
+}
+
+function renderSingleMCQ(qId) {
+  const item = MCQS.find(m => m.id === qId);
+  const card = document.getElementById(`qcard-${qId}`);
+  if (!card) return;
+  const chosen = userAnswers[qId];
+  const reveal = submitted || (mode === 'instant' && chosen !== undefined);
+  const letters = ['A', 'B', 'C', 'D'];
+
+  card.classList.remove('correct-card', 'wrong-card');
+  if (reveal && chosen !== undefined) {
+    card.classList.add(chosen === item.ans ? 'correct-card' : 'wrong-card');
+  }
+
+  const optBtns = card.querySelectorAll('.opt-btn');
+  optBtns.forEach((btn, idx) => {
+    btn.classList.remove('selected', 'correct', 'wrong');
+    if (reveal) {
+      if (idx === item.ans) btn.classList.add('correct');
+      else if (idx === chosen) btn.classList.add('wrong');
+    } else if (idx === chosen) {
+      btn.classList.add('selected');
+    }
+  });
+
+  const exp = card.querySelector('.exp-box');
+  if (reveal) {
+    exp.innerHTML = `<strong>الإجابة الصحيحة (${letters[item.ans]}):</strong> ${item.exp}`;
+    exp.classList.add('show');
+  } else {
+    exp.classList.remove('show');
+  }
+}
+
+function renderMCQs() {
+  const container = document.getElementById('mcqContainer');
+  container.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  SECTIONS.forEach(sec => {
+    const banner = document.createElement('div');
+    banner.className = 'section-banner';
+    banner.textContent = sec.title;
+    container.appendChild(banner);
+
+    MCQS.filter(m => m.sec === sec.id).forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'q-card';
+      card.id = `qcard-${item.id}`;
+      card.innerHTML = `
+        <div class="q-top">
+          <span class="q-num">Q${item.id}</span>
+          <div class="q-stem">${item.q}</div>
+        </div>
+        <div class="options">
+          ${item.opts.map((opt, idx) => `
+            <button class="opt-btn" onclick="selectOption(${item.id}, ${idx})">
+              <span class="opt-letter">${letters[idx]})</span>
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="exp-box"></div>
+      `;
+      container.appendChild(card);
+      renderSingleMCQ(item.id);
+    });
+  });
+}
+
+function renderProblems() {
+  const container = document.getElementById('problemsContainer');
+  container.innerHTML = '';
+  PROBLEMS.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'prob-card';
+    card.innerHTML = `
+      <div class="prob-header">
+        <h3>${p.title}</h3>
+        <span class="mark-badge">${p.maxMarks} Marks</span>
+      </div>
+      <div class="prob-body">${p.body}</div>
+      <div class="prob-actions">
+        <button class="primary" id="solBtn-${p.id}" onclick="toggleSolution(${p.id})">إظهار الحل النموذجي بالخطوات</button>
+        <div class="slider-wrap">
+          <label for="slider-${p.id}">Self-Grade:</label>
+          <input type="range" id="slider-${p.id}" min="0" max="${p.maxMarks}" step="0.5" value="${probGrades[p.id]}" oninput="updateProbGrade(${p.id}, this.value)">
+          <span class="slider-val" id="sval-${p.id}">${probGrades[p.id].toFixed(1)} / ${p.maxMarks}</span>
+        </div>
+      </div>
+      <div class="sol-panel" id="sol-${p.id}">
+        <h4>Step-by-Step Model Solution — الحل النموذجي بالخطوات</h4>
+        ${p.solution}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleSolution(pId) {
+  const panel = document.getElementById(`sol-${pId}`);
+  const btn = document.getElementById(`solBtn-${pId}`);
+  const open = panel.classList.toggle('show');
+  btn.textContent = open ? 'إخفاء الحل النموذجي' : 'إظهار الحل النموذجي بالخطوات';
+}
+
+function updateProbGrade(pId, val) {
+  probGrades[pId] = parseFloat(val);
+  const p = PROBLEMS.find(x => x.id === pId);
+  document.getElementById(`sval-${pId}`).textContent = `${probGrades[pId].toFixed(1)} / ${p.maxMarks}`;
+  updateScores();
+}
+
+function updateScores() {
+  let correctCount = 0;
+  let answered = 0;
+  MCQS.forEach(item => {
+    if (userAnswers[item.id] !== undefined) {
+      answered++;
+      if (userAnswers[item.id] === item.ans) correctCount++;
+    }
+  });
+  const p1 = (submitted || mode === 'instant') ? correctCount * 0.5 : 0;
+  const p2 = Object.values(probGrades).reduce((a, b) => a + b, 0);
+  const total = p1 + p2;
+
+  document.getElementById('answeredCount').textContent = answered;
+  document.getElementById('p1Score').textContent = p1.toFixed(1);
+  document.getElementById('p2Score').textContent = p2.toFixed(1);
+  document.getElementById('totalScore').textContent = total.toFixed(1);
+
+  if (submitted) {
+    document.getElementById('sumP1').textContent = `${p1.toFixed(1)} / 25`;
+    document.getElementById('sumCorrect').textContent = `${correctCount} / 50`;
+    document.getElementById('sumP2').textContent = `${p2.toFixed(1)} / 25`;
+    const pct = ((total / 50) * 100).toFixed(1);
+    document.getElementById('sumTotal').textContent = `${total.toFixed(1)} / 50 (${pct}%)`;
+  }
+}
+
+function submitExam() {
+  submitted = true;
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; document.getElementById('timerToggle').textContent = 'Submitted'; }
+  MCQS.forEach(m => renderSingleMCQ(m.id));
+  document.getElementById('summaryBox').classList.add('show');
+  updateScores();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetAll() {
+  if (!confirm('Reset all MCQ answers, self-grade sliders, and the timer?')) return;
+  submitted = false;
+  for (const k in userAnswers) delete userAnswers[k];
+  for (const k in probGrades) probGrades[k] = 0;
+  document.getElementById('summaryBox').classList.remove('show');
+  resetTimer();
+  renderMCQs();
+  renderProblems();
+  updateScores();
+}
+
+// Init
+renderMCQs();
+renderProblems();
+updateTimerUI();
+updateScores();
+</script>
+</body>
+</html>

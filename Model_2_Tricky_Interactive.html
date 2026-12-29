@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SBEG103 Mock Final Exam — Model 2 (Tricky Edition | 50 Marks)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-alt: #263348;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #f59e0b;
+    --accent-soft: rgba(245, 158, 11, 0.14);
+    --blue: #38bdf8;
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.16);
+    --red: #ef4444;
+    --red-soft: rgba(239, 68, 68, 0.16);
+    --purple: #a78bfa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding-bottom: 80px;
+  }
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-bottom: 2px solid var(--accent);
+    padding: 20px 24px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.55rem; color: #fff; }
+  header .sub { color: var(--accent); font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+  header .meta { color: var(--muted); font-size: 0.9rem; }
+
+  .sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .bar-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .timer-box {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 1.25rem;
+    font-weight: 800;
+    background: var(--card);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 8px;
+  }
+  .timer-box.danger { border-color: var(--red); color: var(--red); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+
+  .score-pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .score-pill strong { color: var(--blue); }
+  .score-pill.total strong { color: var(--green); font-size: 1.02rem; }
+
+  button {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-weight: 600;
+    font-size: 0.86rem;
+    transition: all 0.15s ease;
+  }
+  button:hover { border-color: var(--accent); color: #fff; }
+  button.primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  button.primary:hover { background: #fbbf24; }
+  button.submit-btn { background: var(--green); color: #052e16; border-color: var(--green); }
+  button.submit-btn:hover { background: #4ade80; }
+  button.active-mode { background: var(--blue); color: #0f172a; border-color: var(--blue); }
+
+  .container { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+  .part-banner {
+    background: linear-gradient(90deg, rgba(245,158,11,0.18), rgba(56,189,248,0.08));
+    border-left: 5px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin: 28px 0 18px;
+  }
+  .part-banner h2 { margin: 0 0 4px; font-size: 1.3rem; color: #fff; }
+  .part-banner p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(245,158,11,0.35);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .q-card.correct-card { border-color: var(--green); }
+  .q-card.wrong-card { border-color: var(--red); }
+  .q-title { font-weight: 700; font-size: 1rem; margin-bottom: 12px; color: #fff; }
+  .opts { display: grid; gap: 8px; }
+  .opt-btn {
+    text-align: left;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.93rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--blue); background: #2d3d57; }
+  .opt-btn.selected { border-color: var(--blue); background: rgba(56,189,248,0.18); color: #fff; }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-soft); color: #bbf7d0; font-weight: 700; }
+  .opt-btn.wrong { border-color: var(--red); background: var(--red-soft); color: #fecaca; }
+  .opt-letter {
+    font-weight: 800;
+    color: var(--accent);
+    min-width: 22px;
+  }
+  .trap-box {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    background: rgba(245, 158, 11, 0.1);
+    border-right: 4px solid var(--accent);
+    direction: rtl;
+    text-align: right;
+    font-size: 0.95rem;
+    color: #fef3c7;
+    display: none;
+  }
+  .trap-box.show { display: block; }
+
+  /* Part II Problem Cards */
+  .prob-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .prob-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .prob-header h3 { margin: 0; font-size: 1.1rem; color: var(--blue); }
+  .prob-marks {
+    background: rgba(167, 139, 250, 0.18);
+    color: var(--purple);
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .prob-body p, .prob-body li { font-size: 0.95rem; color: #e2e8f0; }
+  .prob-body ul, .prob-body ol { padding-left: 20px; margin: 6px 0 10px; }
+  .eq {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9rem;
+    color: #7dd3fc;
+    margin: 8px 0;
+    overflow-x: auto;
+  }
+  .prob-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--card-alt);
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .slider-wrap input[type="range"] { width: 130px; accent-color: var(--green); }
+  .sol-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #0b1220;
+    border: 1px solid #38bdf8;
+    display: none;
+  }
+  .sol-box.show { display: block; }
+  .warn-ar {
+    direction: rtl;
+    text-align: right;
+    background: rgba(239, 68, 68, 0.14);
+    border-right: 4px solid var(--red);
+    color: #fecaca;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 0.94rem;
+  }
+  .ans-highlight { color: var(--green); font-weight: 800; }
+
+  .summary-panel {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 2px solid var(--green);
+    border-radius: 14px;
+    padding: 20px;
+    margin-top: 26px;
+    text-align: center;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .stat-card {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .stat-card .lbl { color: var(--muted); font-size: 0.82rem; }
+  .stat-card .val { font-size: 1.45rem; font-weight: 800; color: #fff; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="sub">Cairo University — Faculty of Engineering | SBME 30</div>
+  <h1>SBEG103 Systems Physiology — Mock Final Exam (Model 2: Tricky Edition 🔥)</h1>
+  <div class="meta">Duration: 2 Hours (120 min) &bull; Total: <strong>50 Marks</strong> (Part I: 50 Tricky MCQs = 25 Marks | Part II: 6 Engineering Problems = 25 Marks)</div>
+</header>
+
+<div class="sticky-bar">
+  <div class="bar-group">
+    <div id="timer" class="timer-box">02:00:00</div>
+    <button id="btnStartPause" class="primary" onclick="toggleTimer()">Start Timer</button>
+    <button onclick="resetTimer()">Reset</button>
+  </div>
+  <div class="bar-group">
+    <button id="modeInstant" class="active-mode" onclick="setMode('instant')">Instant Check</button>
+    <button id="modeExam" onclick="setMode('exam')">Submit Exam Mode</button>
+    <button id="btnSubmitExam" class="submit-btn" onclick="submitExam()" style="display:none;">Submit & Grade MCQs</button>
+  </div>
+  <div class="bar-group">
+    <div class="score-pill">Part I: <strong id="p1Score">0.0</strong> / 25</div>
+    <div class="score-pill">Part II: <strong id="p2Score">0.0</strong> / 25</div>
+    <div class="score-pill total">Total: <strong id="totalScore">0.0</strong> / 50</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="part-banner">
+    <h2>🧬 Part I — Prof. Aliaa Rehan Youssef (25 Marks: 50 Tricky MCQs × 0.5 Mark)</h2>
+    <p>Covers all 6 lectures evenly (Lec 2, Lec 3, Lec 5, Lec 7A/7B, Lec 9, Lec 11). Watch out for "EXCEPT", "INCORRECT", and clinical twists!</p>
+  </div>
+
+  <div id="mcqContainer"></div>
+
+  <div class="part-banner" style="border-left-color: var(--blue);">
+    <h2>⚙️ Part II — Prof. Manal Abdel Wahed (25 Marks: 6 Tricky Engineering Problems)</h2>
+    <p>Problems 1–5 = 4 Marks each; Problem 6 = 5 Marks (Total = 25 Marks). Solve on paper first, then reveal the model solution + Arabic unit-trap warnings and self-grade with the sliders.</p>
+  </div>
+
+  <div id="probContainer"></div>
+
+  <div class="summary-panel">
+    <h2 style="margin:0; color:#fff;">📊 Live Final Exam Scoreboard (Out of 50 Marks)</h2>
+    <div class="summary-grid">
+      <div class="stat-card">
+        <div class="lbl">Part I — Dr. Aliaa (50 MCQs)</div>
+        <div class="val"><span id="sumP1">0.0</span> / 25</div>
+      </div>
+      <div class="stat-card">
+        <div class="lbl">Part II — Dr. Manal (6 Problems)</div>
+        <div class="val"><span id="sumP2">0.0</span> / 25</div>
+      </div>
+      <div class="stat-card">
+        <div class="lbl">Grand Total Score</div>
+        <div class="val" style="color:var(--green);"><span id="sumTotal">0.0</span> / 50</div>
+      </div>
+      <div class="stat-card">
+        <div class="lbl">Percentage & Status</div>
+        <div class="val" style="color:var(--accent);" id="sumPct">0.0%</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const MCQS = [
+  // Lec 2 (8)
+  { sec: "Lec 2: Homeostasis & Transport", q: "All of the following statements about physiological homeostasis are TRUE, EXCEPT:", opts: ["Homeostasis maintains key variables within an appropriate physiological range rather than holding them at an absolute zero-change constant", "In the body mass balance equation (ΔM_body = M_in − M_out), homeostasis corresponds to ΔM_body = 0", "Negative feedback loops oppose deviations (F = −k·ΔV) and stabilize the controlled variable", "Positive feedback loops automatically terminate once the controlled variable returns to its set point without needing an external stop signal"], ans: 3, trap: "فين التركة؟ السؤال EXCEPT! الـ Positive feedback لا تقف تلقائياً بل تحتاج External stop signal (مثل ولادة الجنين أو توقف النزيف)." },
+  { sec: "Lec 2: Homeostasis & Transport", q: "A patient is accidentally infused with a 0.2% NaCl intravenous solution instead of normal saline (0.9% NaCl). What will happen to the patient's red blood cells (RBCs) compared to placing them in 3% NaCl?", opts: ["In 0.2% NaCl, water exits the RBCs and they shrink; in 3% NaCl, water enters and they swell", "In 0.2% NaCl, water enters the RBCs causing them to swell and possibly rupture (hemolysis); in 3% NaCl, water exits causing them to shrink", "In 0.2% NaCl, there is no net water movement because NaCl is a penetrating solute", "Both 0.2% NaCl and 3% NaCl are isotonic to plasma (300 mOsm/L)"], ans: 1, trap: "فين التركة؟ محلول 0.9% NaCl هو الـ Isotonic. يبقى 0.2% = Hypotonic (الماء يدخل ← تنتفخ وتنفجر) و 3% = Hypertonic (الماء يخرج ← تنكمش)." },
+  { sec: "Lec 2: Homeostasis & Transport", q: "Consider two aqueous solutions separated by a semipermeable membrane: Solution A contains 1 mole of a small non-penetrating solute per liter, and Solution B contains 1 mole of a very large protein (100× greater mass) per liter. Which statement about their osmotic pressures is CORRECT?", opts: ["Solution B has 100× higher osmotic pressure because osmotic pressure depends on solute mass", "Solution A and Solution B exert approximately the same osmotic pressure because osmotic pressure depends on the number of solute particles per unit volume, not their mass", "Solution A has higher osmotic pressure because smaller molecules diffuse faster across the membrane", "Neither solution exerts osmotic pressure because both are at 1 mol/L"], ans: 1, trap: "فين التركة؟ الضغط الأسموزي يعتمد على عدد الجزيئات (number of particles) في وحدة الحجم وليس كتلتها (NOT mass)!" },
+  { sec: "Lec 2: Homeostasis & Transport", q: "A 70 kg adult has approximately 42 L of total body water (TBW). Which fluid compartment breakdown is CORRECT?", opts: ["ICF ≈ 14 L (high in Na+, Cl−); ECF ≈ 28 L (high in K+, proteins)", "ICF ≈ 28 L (high in K+, proteins); ECF ≈ 14 L, of which ~80% (~11 L) is Plasma and ~20% (~3 L) is Interstitial Fluid (ISF)", "ICF ≈ 28 L (high in K+, proteins); ECF ≈ 14 L, of which ~80% (~11 L) is Interstitial Fluid (ISF) and ~20% (~3 L) is Plasma", "ICF osmolarity is 600 mOsm/L while ECF osmolarity is 300 mOsm/L"], ans: 2, trap: "فين التركة؟ اختيار B عاكس نسب الـ ECF! الصحيح: ISF هو اللي 80% (~11 L) والـ Plasma هي اللي 20% (~3 L)." },
+  { sec: "Lec 2: Homeostasis & Transport", q: "Which statement accurately distinguishes Facilitated Diffusion from Simple Diffusion and Primary Active Transport?", opts: ["Facilitated diffusion requires ATP directly, whereas simple diffusion does not", "Facilitated diffusion is passive (no ATP) and moves solutes down their gradient, but exhibits saturation because membrane transport proteins are limited in number", "Simple diffusion exhibits saturation at high concentrations, whereas facilitated diffusion increases linearly without limit", "Facilitated diffusion moves solutes against their electrochemical gradient using stored Na+ gradients"], ans: 1, trap: "فين التركة؟ الـ Facilitated diffusion نقل سلبي بدون ATP، لكن يتميز بخاصية التشبّع (Saturation) لأن عدد البروتينات الناقلة محدود." },
+  { sec: "Lec 2: Homeostasis & Transport", q: "A biomedical engineer compares Osmolarity and Osmolality while formulating an IV fluid. Which statement is TRUE?", opts: ["Osmolarity is expressed as osmoles per kilogram of solvent, whereas Osmolality is per liter of solution", "Osmolarity and Osmolality are the exact same physical quantity with different spelling", "Osmolarity is expressed as osmoles per liter of solution, whereas Osmolality is expressed as osmoles per kilogram of solvent", "Tonicity depends on penetrating solutes, whereas osmolarity depends only on non-penetrating solutes"], ans: 2, trap: "فين التركة؟ افتكر R و L: OsmolaRity = لكل LiteR of solution، و OsmolaLity = لكل KiLogram of solvent." },
+  { sec: "Lec 2: Homeostasis & Transport", q: "A patient develops pulmonary edema, doubling the thickness of the alveolar–capillary diffusion barrier while surface area and partial pressure gradient remain unchanged. According to the diffusion rate relationship, oxygen diffusion rate will:", opts: ["Double, because thicker membranes hold more oxygen", "Remain unchanged, because O2 moves by simple diffusion", "Decrease by half, because diffusion rate is inversely proportional to diffusion distance (thickness)", "Switch from simple diffusion to primary active transport"], ans: 2, trap: "فين التركة؟ المسافة/السمك (Distance) في المقام في قانون الانتشار، فمضاعفة سمك الغشاء تقلل معدل انتشار الأكسجين للنصف!" },
+  { sec: "Lec 2: Homeostasis & Transport", q: "Which pairing of physiological signal type and biomedical engineering (BME) sensor/application is INCORRECT?", opts: ["Electrical signal → ECG / EEG", "Chemical signal → Glucose sensor", "Mechanical signal → Blood-pressure sensor", "Molecular signal → Mechanical ventilator"], ans: 3, trap: "فين التركة؟ السؤال INCORRECT! الإشارة الجزيئية (Molecular signal) تطبيقها الهندسي هو الـ Biosensor وليس Mechanical ventilator." },
+
+  // Lec 3 (8)
+  { sec: "Lec 3: Neurophysiology & AP", q: "Why is the sensory receptor region itself (e.g., the unmyelinated ending inside a Pacinian corpuscle) electrically NON-EXCITABLE (cannot fire all-or-none action potentials directly)?", opts: ["Because it lacks a phospholipid bilayer", "So it can generate graded receptor potentials and discriminate between different stimulus intensities before triggering spikes at the first Node of Ranvier", "Because Na+ ions cannot cross the receptor membrane", "To force action potentials to travel backward toward the skin"], ans: 1, trap: "فين التركة؟ سؤال سلايد 23: منطقة المستقبل Non-excitable عشان تولد Receptor potential متدرج وتميّز شدات المؤثرات المختلفة!" },
+  { sec: "Lec 3: Neurophysiology & AP", q: "If a sensory stimulus becomes 5 times stronger (well above threshold), how does the afferent nerve fiber encode this increased intensity?", opts: ["By increasing the amplitude (peak voltage) of each action potential 5-fold", "By increasing the firing rate (frequency) of action potentials, while each AP keeps a fixed all-or-none amplitude", "By reversing the direction of AP propagation along the axon", "By converting saltatory conduction into continuous conduction"], ans: 1, trap: "فين التركة؟ جهد الفعل All-or-none (ارتفاعه ثابت!) — شدة المؤثر تتكوّد عن طريق تردد الإطلاق (Firing rate) فقط." },
+  { sec: "Lec 3: Neurophysiology & AP", q: "What happens to the Resting Membrane Potential (RMP) of an excitable cell if extracellular potassium concentration [K+]_o rises significantly (hyperkalemia)?", opts: ["The K+ concentration gradient increases, making RMP much more negative (hyperpolarized)", "The K+ concentration gradient decreases, making E_K and RMP less negative (partially depolarized)", "RMP does not change at all because Na+ dominates resting membrane permeability", "The Na+/K+ pump reverses direction and pumps 3 K+ out and 2 Na+ in"], ans: 1, trap: "فين التركة؟ زيادة [K+]_o تقلل التدرج وتقرب النسبة من 1، فيصبح E_K و RMP أقل سالبية (Partially depolarized)!" },
+  { sec: "Lec 3: Neurophysiology & AP", q: "A myelinated axon conducts action potentials up to 100× faster than an unmyelinated axon of similar diameter PRIMARILY because the myelin sheath:", opts: ["Decreases transmembrane resistance and increases membrane capacitance", "Increases transmembrane resistance (preventing ion leakage) and decreases membrane capacitance, enabling saltatory conduction between Nodes of Ranvier", "Eliminates the need for voltage-gated Na+ channels anywhere along the axon", "Increases the internal axoplasmic resistance so current flows slower"], ans: 1, trap: "فين التركة؟ المايلين عازل ممتاز: يرفع المقاومة الغشائية (↑ resistance) ويقلل السعة (↓ capacitance) لتشغيل الـ Saltatory conduction!" },
+  { sec: "Lec 3: Neurophysiology & AP", q: "During the ABSOLUTE refractory period (1–2 ms) of an action potential, NO second action potential can be triggered regardless of stimulus strength. What is the exact ionic mechanism responsible?", opts: ["Voltage-gated K+ channels are permanently closed", "Voltage-gated Na+ channels are in their inactivated state and cannot reopen until the membrane repolarizes", "The myelin sheath temporarily detaches from the axon", "The axon hillock runs out of ATP"], ans: 1, trap: "فين التركة؟ في الـ Absolute refractory period تكون قنوات الصوديوم في حالة تعطيل (Inactivated) فلا تفتح مهما زادت شدة المؤثر." },
+  { sec: "Lec 3: Neurophysiology & AP", q: "All of the following statements about peripheral nerve connective tissue layers and pathways are TRUE, EXCEPT:", opts: ["Endoneurium wraps an individual axon, Perineurium wraps a fascicle (bundle), and Epineurium wraps the entire nerve", "Afferent nerves carry sensory information toward the CNS (brain/spinal cord)", "Efferent nerves carry motor/actuation commands away from the CNS to muscles and glands", "Functional Electrical Stimulation (FES) activating a motor nerve to contract a paralyzed muscle mimics the sensory afferent pathway"], ans: 3, trap: "فين التركة؟ السؤال EXCEPT! جهاز FES يحفز عضلة عبر عصب حركي، يعني يحاكي الـ Motor / Efferent pathway (مش Afferent!)." },
+  { sec: "Lec 3: Neurophysiology & AP", q: "Which of the following factors will DECREASE action potential conduction velocity along a peripheral nerve fiber?", opts: ["Increasing axon diameter (reducing internal resistance)", "Warming the nerve fiber slightly", "Demyelination (loss of myelin sheath) and cooling the nerve", "Presence of Nodes of Ranvier with high Na+ channel density"], ans: 2, trap: "فين التركة؟ فقدان المايلين (Demyelination) والتبريد (Cooling) يبطئان التوصيل، بينما كبر القطر والدفء يسرّعانه." },
+  { sec: "Lec 3: Neurophysiology & AP", q: "A patient has a localized lesion in the occipital lobe of the cerebral cortex. Which sensory modality is MOST likely to be impaired?", opts: ["Auditory perception (hearing)", "Visual perception (vision)", "Blood pressure baroreception", "Knee-jerk spinal reflex"], ans: 1, trap: "فين التركة؟ الـ Visual cortex في الفص الـ Occipital، والـ Auditory cortex في الـ Temporal." },
+
+  // Lec 5 (8)
+  { sec: "Lec 5: ANS, Brain & Muscle", q: "A biomedical engineer wants to evaluate a patient's overall autonomic balance (sympathetic vs. parasympathetic) AND separately measure emotional/stress-induced sympathetic sweat activity. Which pair of measurements is MOST appropriate?", opts: ["EEG for autonomic balance; MRI for sweat activity", "Heart Rate Variability (HRV) for autonomic balance; Galvanic Skin Response (GSR) for sympathetic sweat activity", "Nerve Conduction Study (NCS) for autonomic balance; ECG P-wave for sweat activity", "Respiratory Sinus Arrhythmia for sympathetic drive; fMRI for sweat activity"], ans: 1, trap: "فين التركة؟ HRV يقيس الـ Autonomic balance، والـ GSR (توصيل الجلد/العرق) يقيس نشاط الـ Sympathetic." },
+  { sec: "Lec 5: ANS, Brain & Muscle", q: "After a stroke damages the speech area in the left hemisphere, intensive rehabilitation allows a healthy adjacent brain region to take over speech function. Meanwhile, a healthy pianist forms new synaptic connections while learning a difficult piece. These two phenomena represent, respectively:", opts: ["Structural plasticity and Functional plasticity", "Functional plasticity and Structural plasticity", "Both are examples of spinal reflexes", "Both are mediated solely by the medulla oblongata"], ans: 1, trap: "فين التركة؟ ركز في الترتيب (respectively)! نقل الوظيفة بعد الجلطة = Functional plasticity؛ وتكوين synapses جديدة بالتعلم = Structural plasticity." },
+  { sec: "Lec 5: ANS, Brain & Muscle", q: "All of the following statements about brain regions and neural recording methods are TRUE, EXCEPT:", opts: ["White-matter pathways connect different processing regions of the brain", "Injury to the medulla oblongata in the brainstem threatens vital autonomic functions such as breathing and cardiovascular control", "The cerebellum coordinates movement, balance, and posture", "ECoG and intracortical microarrays are non-invasive scalp recordings, whereas EEG is invasive"], ans: 3, trap: "فين التركة؟ السؤال EXCEPT! العكس هو الصحيح: EEG هو Non-invasive (من فروة الرأس)، بينما ECoG و Intracortical فهما Invasive!" },
+  { sec: "Lec 5: ANS, Brain & Muscle", q: "During the knee-jerk (patellar tendon) reflex, tapping the patellar tendon stretches the quadriceps muscle and causes the lower leg to extend rapidly. Which statement is CORRECT?", opts: ["Conscious processing in the cerebral motor cortex is required before the quadriceps can contract", "The reflex is integrated rapidly in the spinal cord without conscious brain control, using an afferent sensory neuron and an efferent motor neuron", "The quadriceps is a smooth muscle controlled by the parasympathetic system", "The reflex is initiated by baroreceptors in the patellar tendon"], ans: 1, trap: "فين التركة؟ المنعكس الشوكي يتم بسرعة في الحبل الشوكي بدون تدخل واعي من المخ (without conscious control)." },
+  { sec: "Lec 5: ANS, Brain & Muscle", q: "During active shortening (concentric contraction) of a skeletal muscle sarcomere according to the sliding-filament mechanism, what happens to the widths of the A-band, I-band, and H-zone?", opts: ["The A-band shortens, while the I-band and H-zone remain constant", "All three (A-band, I-band, and H-zone) shorten equally because myosin filaments shrink", "The A-band remains CONSTANT in length, while the I-band and H-zone narrow as actin slides over myosin", "The A-band lengthens while the Z-discs move farther apart"], ans: 2, trap: "فين التركة؟ تركة فاينال 2025: طول الـ A-band ثابت دائماً لأن خيوط المايوسين لا تقصر، بينما تضيق الـ I-band والـ H-zone!" },
+  { sec: "Lec 5: ANS, Brain & Muscle", q: "A weightlifter slowly lowers a heavy barbell back down to the floor while actively controlling its descent so it does not drop. What type of muscle contraction is occurring in the elbow flexors, and what is the sign of the mechanical work done?", opts: ["Concentric contraction — positive mechanical work", "Isometric contraction — zero mechanical work", "Eccentric contraction (muscle lengthens while active) — negative mechanical work", "Passive elastic recoil — no cross-bridge cycling"], ans: 2, trap: "فين التركة؟ العضلة تطول وهي نشطة للتحكم في النزول = Eccentric contraction، والشغل الميكانيكي سالب (Negative mechanical work)!" },
+  { sec: "Lec 5: ANS, Brain & Muscle", q: "According to the skeletal muscle Force–Velocity and Length–Tension relationships, maximum active contractile force is generated when:", opts: ["Shortening velocity is at its maximum (v_max) and sarcomere length is stretched to maximum", "Shortening velocity is zero (isometric condition) and sarcomere length is at its optimal resting length (~2.1–2.2 μm)", "Shortening velocity is zero and sarcomere length is compressed to minimum", "The muscle is completely relaxed so only passive tension acts"], ans: 1, trap: "فين التركة؟ أقصى قوة في Force–Velocity عند السرعة = صفر (Isometric)، وفي Length–Tension عند الطول المثالي 2.1–2.2 μm." },
+  { sec: "Lec 5: ANS, Brain & Muscle", q: "Compared to a parallel (fusiform) muscle of the exact same external volume, a pennate muscle produces greater maximum force primarily because:", opts: ["Angled fibers transmit 100% of their force along the tendon axis with zero cosine loss", "Pennate architecture packs more fibers in parallel, yielding a larger Physiological Cross-Sectional Area (PCA)", "Pennate muscles are made of smooth muscle fibers", "Pennate muscles do not require Ca2+ or ATP to contract"], ans: 1, trap: "فين التركة؟ رغم فقدان جزء بـ cos(θ)، العضلة الريشية (Pennate) تحشر أليافاً أكثر فتكبر الـ PCA وتعطي قوة كلية أكبر!" },
+
+  // Lec 7A & 7B (9)
+  { sec: "Lec 7A/7B: MSK & Cardiovascular", q: "All of the following pairings of musculoskeletal tissues and their defining properties are TRUE, EXCEPT:", opts: ["Cartilage → Collagen type II, chondrocytes, and AVASCULAR (no blood vessels)", "Bone → ~65% inorganic hydroxyapatite + ~35% organic Collagen type I, rich blood supply", "Tendon → Muscle-to-bone, Series Elastic Component (SEC), returns >90% stored energy via crimps", "Ligament → Bone-to-bone, active joint stabilizer requiring continuous high ATP consumption"], ans: 3, trap: "فين التركة؟ السؤال EXCEPT! الأربطة (Ligaments) هي Passive joint stabilizers ولا تستهلك طاقة ATP!" },
+  { sec: "Lec 7A/7B: MSK & Cardiovascular", q: "An astronaut spends 6 months in microgravity (zero mechanical loading on bones), resulting in significant bone mineral loss similar to osteoporosis. According to Wolff's Law, which cellular imbalance occurred?", opts: ["Positive bone remodeling: osteoblast ('build') activity exceeded osteoclast ('chip') activity", "Negative bone remodeling: osteoclast ('chip' / resorption) activity exceeded osteoblast ('build' / formation) activity", "Chondrocytes replaced all compact bone with hyaline cartilage", "Hydroxyapatite content increased above 90%"], ans: 1, trap: "فين التركة؟ قلة الحمل تعمل Negative bone remodeling: الهدم (Osteoclast = c for chip) أكبر من البناء (Osteoblast = b for build)." },
+  { sec: "Lec 7A/7B: MSK & Cardiovascular", q: "Which joint is INCORRECTLY matched with its synovial (diarthrotic) shape or degree of freedom?", opts: ["Atlantoaxial (C1–C2) joint → Pivot joint (rotation only)", "Shoulder and Hip joints → Ball-and-socket (multiaxial / 3 DoF)", "Elbow joint → Hinge joint (uniaxial: flexion & extension)", "Wrist and MCP joints → Ball-and-socket (multiaxial)"], ans: 3, trap: "فين التركة؟ السؤال INCORRECT! مفصلا الرسغ (Wrist) والـ MCP هما Condyloid / Ellipsoid (Biaxial) وليس Ball-and-socket!" },
+  { sec: "Lec 7A/7B: MSK & Cardiovascular", q: "Which statement about the heart valves and heart sounds (S1 & S2) is CORRECT?", opts: ["S1 is caused by the OPENING of the AV valves at the start of diastole", "S1 is caused by the CLOSURE of the AV (tricuspid & mitral) valves at the start of systole, while S2 is caused by the CLOSURE of the semilunar (aortic & pulmonary) valves at the start of diastole", "S2 is caused by the closure of the mitral valve during ventricular ejection", "During ventricular systole, the AV valves are open and the semilunar valves are shut"], ans: 1, trap: "فين التركة؟ أصوات القلب سببها قفل (Closure) الصمامات وليس فتحها! S1 = قفل AV، و S2 = قفل Semilunar." },
+  { sec: "Lec 7A/7B: MSK & Cardiovascular", q: "Why does the AV node introduce an electrical conduction delay of approximately 0.1 seconds between the atria and ventricles?", opts: ["To allow the ventricles to finish contracting before the atria depolarize", "To give the atria enough time to finish emptying blood into the ventricles before ventricular contraction begins", "To generate the QRS complex on the ECG", "To slow down the SA node firing rate below 30 bpm"], ans: 1, trap: "فين التركة؟ تأخير الـ AV node (0.1 s) يسمح للأذينين بتفريغ الدم بالكامل في البطينين قبل بدء انقباض البطينين." },
+  { sec: "Lec 7A/7B: MSK & Cardiovascular", q: "A patient's arterial blood pressure suddenly spikes. How does the rapid arterial baroreflex restore homeostasis?", opts: ["Baroreceptors in the carotid sinus and aortic arch signal the medulla, which increases parasympathetic (vagal) release of acetylcholine on the SA node to slow heart rate", "Baroreceptors in the left ventricle release norepinephrine to speed up heart rate", "Central chemoreceptors immediately stop breathing to lower blood pressure", "The Frank–Starling law increases stroke volume to raise blood pressure further"], ans: 0, trap: "فين التركة؟ ارتفاع الضغط ينشط Baroreceptors ← الـ Medulla تبعت Parasympathetic (ACh) على الـ SA node لتقليل ضربات القلب." },
+  { sec: "Lec 7A/7B: MSK & Cardiovascular", q: "Which of the following is an INTRINSIC (local) cardiac control mechanism that increases stroke volume in direct response to increased venous return (preload) WITHOUT requiring nerves or hormones?", opts: ["Arterial baroreflex", "Frank–Starling law of the heart", "Sympathetic β-adrenergic stimulation", "Adrenaline secretion from the adrenal gland"], ans: 1, trap: "فين التركة؟ قانون Frank–Starling تحكم داخلي/محلي (Intrinsic) بدون أي أعصاب أو هرمونات." },
+  { sec: "Lec 7A/7B: MSK & Cardiovascular", q: "A patient experiences brief, unpredictable episodes of heart palpitations once or twice a week, but their 10-second clinic 12-lead ECG looks completely normal. Which diagnostic tool is MOST appropriate next, and how does a smartwatch PPG differ from an ECG?", opts: ["Use an ambulatory Holter or patch monitor to catch intermittent events; PPG detects optical blood-volume changes in skin vessels rather than cardiac electrical potentials", "Implant a Total Artificial Heart immediately; PPG measures electrical QRS complexes directly", "Repeat the 10-second ECG; PPG and ECG measure the exact same electrical signal", "Use a digital stethoscope only; PPG measures aortic valve closure sounds"], ans: 0, trap: "فين التركة؟ للأعراض المتقطعة نستخدم Holter/Patch monitor. والـ PPG مستشعر ضوئي يقيس حجم الدم وليس الكهرباء مثل الـ ECG!" },
+  { sec: "Lec 7A/7B: MSK & Cardiovascular", q: "Which statement comparing cardiac devices and biomechanics is FALSE?", opts: ["Titin is the passive spring protein that mainly determines ventricular stiffness during diastole", "Cardiac muscle acts as a functional syncytium because of intercalated discs and gap junctions", "An ICD detects life-threatening arrhythmias and treats them with pacing or an electrical shock, whereas CRT synchronizes both ventricles in heart failure", "In the left ventricle, the wall is thinner than the right ventricle because systemic circulation operates at lower pressure than pulmonary circulation"], ans: 3, trap: "فين التركة؟ السؤال FALSE! جدار البطين الأيسر أسمك وأكبر من الأيمن لأنه يضخ للجسم كله بضغط ومقاومة أعلى بكثير من الرئتين!" },
+
+  // Lec 9 (8)
+  { sec: "Lec 9: Respiratory System", q: "Which statement about the mechanics of breathing is CORRECT?", opts: ["Quiet inspiration is passive (driven by elastic recoil), whereas quiet expiration is active (driven by the diaphragm)", "Quiet inspiration is ACTIVE (diaphragm and external intercostals contract so P_alv < P_atm), whereas quiet expiration is PASSIVE (driven by elastic recoil so P_alv > P_atm)", "Forced expiration is passive and relies solely on lung surfactant", "Air flows into the lungs when alveolar pressure exceeds atmospheric pressure"], ans: 1, trap: "فين التركة؟ الشهيق الهادئ ACTIVE (P_alv < P_atm)، والزفير الهادئ PASSIVE بسبب Elastic recoil (P_alv > P_atm)." },
+  { sec: "Lec 9: Respiratory System", q: "During an acute asthma attack, airway smooth muscle constricts, reducing a bronchiole's radius to HALF of its normal value (r → r/2). According to Poiseuille's law (R ∝ 1/r⁴), airway resistance will:", opts: ["Double (2×)", "Quadruple (4×)", "Increase 8-fold (8×)", "Increase 16-fold (16×)"], ans: 3, trap: "فين التركة؟ المقاومة تتناسب مع 1/r⁴، فلما نصف القطر يقل للنص: (1/2)⁴ = 1/16 ← المقاومة تزيد 16 ضعف!" },
+  { sec: "Lec 9: Respiratory System", q: "A premature infant lacks adequate pulmonary surfactant. What is the direct biophysical consequence?", opts: ["Alveolar surface tension increases dramatically, causing alveolar collapse (atelectasis) and much greater work of breathing", "Lung compliance increases excessively, making expiration impossible", "Airway radius doubles automatically", "Haemoglobin can no longer bind oxygen"], ans: 0, trap: "فين التركة؟ غياب الـ Surfactant يرفع التوتر السطحي ويسبب انهيار الحويصلات (Atelectasis)." },
+  { sec: "Lec 9: Respiratory System", q: "During intense skeletal muscle exercise, local tissue CO2, temperature, and H+ all increase (pH drops). How does this affect the oxygen–haemoglobin dissociation curve?", opts: ["Shifts it to the LEFT, increasing Hb affinity so O2 stays bound", "Shifts it to the RIGHT, decreasing Hb affinity and promoting O2 unloading to active tissues", "Eliminates the binding capacity of haemoglobin from 4 O2 molecules to 1", "Converts haemoglobin into surfactant"], ans: 1, trap: "فين التركة؟ زيادة CO2 والحرارة و H+ تزيح المنحنى لليمين (Right shift) فتقل الألفة ليسيب الهيموجلوبين الأكسجين للعضلات!" },
+  { sec: "Lec 9: Respiratory System", q: "A patient is rescued from a house fire with severe carbon monoxide (CO) poisoning and hypoventilation (high PaCO2). Why can a standard fingertip Pulse Oximeter (SpO2) be dangerously misleading in this situation?", opts: ["Because pulse oximeters only work inside a sealed body plethysmography chamber", "Because pulse oximeters use two wavelengths (red & infrared) that cannot reliably distinguish carboxyhaemoglobin from oxyhaemoglobin, AND they do NOT measure PaCO2 or ventilation", "Because pulse oximeters measure alveolar surface tension instead of blood saturation", "Because pulse oximeters require an arterial blood draw using a Clark electrode"], ans: 1, trap: "فين التركة؟ الـ Pulse oximeter بيستخدم ضوئين فقط (أحمر وتحت أحمر) فلا يميز التسمم بـ CO بدقة، والأهم أنه لا يقيس PaCO2 ولا التهوية!" },
+  { sec: "Lec 9: Respiratory System", q: "A pulmonologist wants to measure a patient's Residual Volume (RV) and Total Lung Capacity (TLC) to diagnose a restrictive lung disease. Why is standard simple spirometry insufficient, and what test is needed instead?", opts: ["Spirometry cannot measure Tidal Volume (TV); a pulse oximeter is needed instead", "Spirometry only measures air moved in and out of the mouth and CANNOT measure Residual Volume (RV) or TLC; Body Plethysmography (or gas dilution) is required", "Spirometry only measures PaO2; a Severinghaus electrode is required", "Spirometry cannot calculate FEV1/FVC; an e-nose is required"], ans: 1, trap: "فين التركة؟ الـ Spirometry لا يمكنه قياس RV ولا TLC؛ نحتاج Body Plethysmography!" },
+  { sec: "Lec 9: Respiratory System", q: "All of the following statements about respiratory control and blood gas analysis are TRUE, EXCEPT:", opts: ["Under normal resting conditions, central chemoreceptors in the medulla responding to CO2-driven H+ changes in CSF provide ~70% of the ventilatory drive", "The Pre-Bötzinger complex in the medulla is the key rhythm-generating network for breathing", "Breathing rhythm is generated by an intrinsic pacemaker located directly inside the diaphragm muscle fibers", "In a blood gas analyser, pH is measured by a Glass electrode, PaCO2 by a Severinghaus electrode, and PaO2 by a Clark electrode"], ans: 2, trap: "فين التركة؟ السؤال EXCEPT (فاينال 2025 T/F): لا يوجد pacemaker على الحجاب الحاجز! الإيقاع ينشأ في Pre-Bötzinger complex بالـ Medulla!" },
+  { sec: "Lec 9: Respiratory System", q: "Which statement about respiratory engineering technologies is CORRECT?", opts: ["Electrical Impedance Tomography (EIT) provides radiation-free, real-time bedside ventilation maps with high temporal resolution and low spatial resolution", "Inhalers and nebulisers are classified as respiratory prostheses", "Electronic noses (e-noses) are fully established routine clinical standards unaffected by diet or smoking", "CPAP is exclusively used to replace both the heart and lungs during cardiac arrest (like VA-ECMO)"], ans: 0, trap: "فين التركة؟ الـ EIT بدون إشعاع (Radiation-free) ودقته الزمنية عالية لكن المكانية منخفضة. والـ Inhalers ليست prostheses!" },
+
+  // Lec 11 (9)
+  { sec: "Lec 11: Urinary / Renal System", q: "A patient suffers a severe, extensive skin burn and loses large amounts of plasma proteins (especially albumin) into the burn fluid. Assuming glomerular capillary hydrostatic pressure and Bowman's space pressure remain unchanged, what happens to the Glomerular Filtration Rate (GFR)?", opts: ["GFR DECREASES because plasma oncotic pressure increases", "GFR INCREASES because plasma oncotic pressure (which opposes filtration) drops, raising Net Filtration Pressure", "GFR drops to zero because albumin is needed to push fluid into Bowman's capsule", "GFR remains unchanged because plasma proteins do not affect Starling filtration forces"], ans: 1, trap: "فين التركة؟ سؤال فاينال 2025 الشهير! نقص الألبومين يقلل الضغط الأونكوتيكي المعاكس للترشيح ← فيزيد صافي ضغط الترشيح ويزيد الـ GFR!" },
+  { sec: "Lec 11: Urinary / Renal System", q: "In the biomechatronic analogy of the urinary system, which pairing is INCORRECT?", opts: ["Kidneys → Central Processing Units (CPUs)", "Nephrons → Microprocessors", "Ureters → Storage reservoirs", "Urethra → Output channel"], ans: 2, trap: "فين التركة؟ السؤال INCORRECT! الـ Ureters هي Conduits / Pipelines، أما المثانة (Bladder) فهي الـ Storage reservoir!" },
+  { sec: "Lec 11: Urinary / Renal System", q: "Each day, healthy human kidneys filter approximately 180 L of fluid (~125 mL/min), yet final daily urine output is only 1–2 L/day. What percentage of the glomerular filtrate is reabsorbed back into the blood, and what is the governing mass-balance equation?", opts: ["~50% reabsorbed; Excretion = Filtration + Reabsorption − Secretion", "~99% reabsorbed; Excretion = Filtration − Reabsorption + Secretion", "~10% reabsorbed; Excretion = Reabsorption − Filtration", "~99% secreted; Excretion = Filtration × Secretion"], ans: 1, trap: "فين التركة؟ يُعاد امتصاص ~99% من السائل المترشح، والمعادلة: Excretion = Filtration − Reabsorption + Secretion." },
+  { sec: "Lec 11: Urinary / Renal System", q: "All of the following are endocrine (hormonal) functions of the kidneys, EXCEPT:", opts: ["Secreting Renin to regulate blood pressure and blood volume (RAAS)", "Secreting Erythropoietin (EPO) to stimulate red blood cell production", "Activating Vitamin D to regulate calcium homeostasis", "Secreting Oxytocin to stimulate uterine contractions"], ans: 3, trap: "فين التركة؟ السؤال EXCEPT! الـ Oxytocin يُفرز من الغدة النخامية (Pituitary gland) وليس الكلية!" },
+  { sec: "Lec 11: Urinary / Renal System", q: "During the STORAGE phase of the bladder (when you are holding urine while sitting in an exam), which combination of neural activity and muscle states is CORRECT?", opts: ["Parasympathetic (Pelvic nerve) contracts the detrusor muscle; Pudendal nerve relaxes the external urethral sphincter", "Sympathetic (Hypogastric nerve, NE) relaxes the detrusor smooth muscle and closes the bladder neck; Somatic (Pudendal nerve, ACh) voluntarily contracts the skeletal external urethral sphincter", "Sympathetic (Hypogastric nerve) contracts the detrusor muscle to push urine out", "Both the detrusor muscle and external urethral sphincter are voluntary skeletal muscles"], ans: 1, trap: "فين التركة؟ وقت التخزين (Storage): السمبثاوي (Hypogastric) يرخي الـ Detrusor ويقفل العنق، والـ Pudendal يقبض الـ External sphincter الإرادي!" },
+  { sec: "Lec 11: Urinary / Renal System", q: "Which statement correctly matches a nephron segment or hormone with its primary function?", opts: ["Bowman's capsule → Active tubular secretion of drugs", "Loop of Henle → Countercurrent multiplier that builds a medullary salt gradient to concentrate urine", "ADH (Antidiuretic Hormone) → Makes the collecting duct impermeable to water, producing dilute urine", "Aldosterone → Blocks Na+ reabsorption to lower blood pressure"], ans: 1, trap: "فين التركة؟ الـ Loop of Henle هو Countercurrent multiplier لتركيز البول (أما ADH يزود نفاذية الماء و Aldosterone يزود امتصاص Na+)." },
+  { sec: "Lec 11: Urinary / Renal System", q: "A patient's urinalysis reveals large amounts of protein leaking into the urine (proteinuria), indicating structural damage to the glomerular filtration barrier. This clinical condition is characteristic of:", opts: ["Nephrotic syndrome", "Atelectasis", "Osteoporosis", "Peristalsis"], ans: 0, trap: "فين التركة؟ تسرب البروتين في البول بسبب تلف فلتر الكبيبة = Nephrotic syndrome." },
+  { sec: "Lec 11: Urinary / Renal System", q: "Which engineering law is INCORRECTLY matched with its application in the urinary system?", opts: ["Starling's Law → Balance of hydrostatic and oncotic pressures driving glomerular filtration", "Laplace's Law → Relating bladder wall tension, intravesical pressure, and radius", "Michaelis–Menten Kinetics → Modeling saturable tubular transporters such as glucose reabsorption", "Hooke's Law → Measuring red blood cell oxygen saturation via infrared light"], ans: 3, trap: "فين التركة؟ السؤال INCORRECT! قانون Hooke's Law يصف الإجهاد والانفعال (Stress–strain) في جدار الحالب والمثانة وليس قياس الأكسجين!" },
+  { sec: "Lec 11: Urinary / Renal System", q: "Which statement about modern renal replacement and smart urology technologies is TRUE?", opts: ["Hemodialysis removes wastes solely by active ATP-driven pumps inside the dialysis tubing", "Smart urinary catheters coated with Titanium dioxide (TiO2) nanocoatings achieve self-sterilizing antimicrobial activity under UV light", "Peritoneal dialysis requires removing all blood from the body into an external dialyzer machine", "The implantable bioartificial kidney uses only passive plastic tubing without any living cells"], ans: 1, trap: "فين التركة؟ طلاء TiO2 على القسطرة الذكية يعمل تعقيماً ذاتياً (Self-sterilizing) تحت ضوء UV!" }
+];
+
+const PROBLEMS = [
+  {
+    id: 1, max: 4,
+    title: "Problem 1 — Cellular Homeostasis: Osmotic Equilibrium & Evans' Blue Dye",
+    body: `
+      <p><strong>(a) [2.0 Marks]</strong> A biological cell of initial volume <strong>V₀ = 2.0 pL</strong> contains an impermeable intracellular solute <strong>P</strong> at <strong>[P]₀ = 300 mM</strong> (no Q initially inside). The cell is placed in a very large bath (fixed external concentrations) containing impermeable solute <strong>S</strong> at <strong>[S]₀ = 150 mM</strong> and solute <strong>Q</strong> at <strong>[Q]₀ = 300 mM</strong>.</p>
+      <ol>
+        <li>If the membrane is <strong>impermeable</strong> to Q (as well as P and S), calculate the final equilibrium cell volume V<sub>f</sub> (in pL).</li>
+        <li>If the membrane now becomes <strong>permeable</strong> to Q (with [Q]₀ = 300 mM fixed), calculate the new equilibrium cell volume V<sub>f</sub>' (in pL). Explain briefly why the cell swells dramatically.</li>
+      </ol>
+      <p><strong>(b) [2.0 Marks]</strong> A biomedical engineer injects <strong>2.5 mL</strong> of Evans' Blue Dye at <strong>4.0 mg/mL</strong> IV. Suppose <strong>10%</strong> of the dye is cleared/lost during the 10-minute mixing period. A plasma sample at t = 10 min shows <strong>0.30 mg/dL (0.30 mg%)</strong>.</p>
+      <ol>
+        <li>Calculate the patient's <strong>plasma volume</strong> (in L).</li>
+        <li>If hematocrit Hct = <strong>0.40</strong>, calculate the patient's <strong>total blood volume</strong> (in L).</li>
+      </ol>
+    `,
+    warn: "⚠️ تحذيرات التحويلات والتركات: (1) لما Q يصبح نافذ (permeable) يتساوى تركيزه جوه وبره فيتبقى [P]_f = [S]_o فقط! (2) لا تنسَ خصم 10% من كتلة الصبغة المفقودة! (3) 0.30 mg/dL (mg%) معناها 0.30 mg لكل 100 mL (0.1 L) ← اضرب في 10 لتحويلها إلى 3.0 mg/L!",
+    sol: `
+      <p><strong>Part (a):</strong></p>
+      <div class="eq">Case 1 (Q impermeable): V_f = V₀ × [P]₀ / ([S]₀ + [Q]₀) = 2.0 × 300 / (150 + 300) = <span class="ans-highlight">1.33 pL</span><br>
+      Case 2 (Q permeable): [Q]_i = [Q]_o = 300 mM ⇒ [P]_f' = [S]_o = 150 mM<br>
+      V_f' = V₀ × [P]₀ / [S]₀ = 2.0 × 300 / 150 = <span class="ans-highlight">4.00 pL</span> (swells 2× initial volume because Q equilibrates and exerts no effective osmotic pressure!)</div>
+      <p><strong>Part (b):</strong></p>
+      <div class="eq">M_inj = 2.5 mL × 4.0 mg/mL = 10.0 mg &nbsp;|&nbsp; M_rem (90%) = 9.0 mg<br>
+      C_p = 0.30 mg/dL = 0.30 mg / 0.1 L = 3.0 mg/L<br>
+      Plasma Volume (PV) = 9.0 / 3.0 = <span class="ans-highlight">3.00 L</span><br>
+      Total Blood Volume (TBV) = PV / (1 − Hct) = 3.00 / (1 − 0.40) = <span class="ans-highlight">5.00 L</span></div>
+    `
+  },
+  {
+    id: 2, max: 4,
+    title: "Problem 2 — Nervous System: Divalent Nernst, Chord Conductance & Cable Theory",
+    body: `
+      <p><strong>(a) [2.0 Marks]</strong> At 37°C (2.303 RT/F = 61.5 mV), an excitable cell has: [Na⁺]₀ = 145 mM, [Na⁺]ᵢ = 10 mM; [K⁺]₀ = 5 mM, [K⁺]ᵢ = 150 mM; [Ca²⁺]₀ = 1.5 mM, [Ca²⁺]ᵢ = <strong>0.15 μM</strong>.</p>
+      <ol>
+        <li>Calculate E<sub>Na</sub>, E<sub>K</sub>, and E<sub>Ca</sub> (in mV).</li>
+        <li>If at rest g<sub>K</sub> = 100 g<sub>Na</sub> and g<sub>Na</sub> = 5 g<sub>Ca</sub>, calculate resting E<sub>m</sub> using the chord conductance equation.</li>
+      </ol>
+      <p><strong>(b) [2.0 Marks]</strong> Two axons have internal diameter d = 2 μm (a = 1 μm), ρᵢ = 100 Ω·cm, ε<sub>r</sub> = 8 (ε₀ = 8.85×10⁻¹⁴ F/cm):<br>
+      &bull; <strong>Axon A (Unmyelinated):</strong> δ<sub>A</sub> = 7.5 nm, R<sub>m,A</sub> = 1000 Ω·cm².<br>
+      &bull; <strong>Axon B (Myelinated):</strong> δ<sub>B</sub> = 1.5 μm, R<sub>m,B</sub> = 2×10⁵ Ω·cm².</p>
+      <ol>
+        <li>Using C<sub>m</sub> = ε<sub>r</sub>ε₀/δ, calculate the time constant τ = R<sub>m</sub>C<sub>m</sub> (in ms) for both axons.</li>
+        <li>Calculate the space constant λ = √(a R<sub>m</sub> / 2ρᵢ) (in mm) for both axons and state which conducts faster and why.</li>
+      </ol>
+    `,
+    warn: "⚠️ تحذيرات التحويلات والتركات: (1) الكالسيوم Ca²⁺ تكافؤه z = +2 (اقسم 61.5 على 2 = 30.75)! (2) حوّل [Ca²⁺]_i من μM إلى mM: 0.15 μM = 0.00015 mM لتصبح النسبة 10⁴! (3) في Cable Theory حوّل كل الأطوال إلى cm: a = 10⁻⁴ cm، δ_A = 7.5×10⁻⁷ cm، δ_B = 1.5×10⁻⁴ cm!",
+    sol: `
+      <p><strong>Part (a):</strong></p>
+      <div class="eq">E_Na = 61.5 log₁₀(145/10) = <span class="ans-highlight">+71.42 mV</span> &nbsp;|&nbsp; E_K = 61.5 log₁₀(5/150) = <span class="ans-highlight">−90.84 mV</span><br>
+      E_Ca = (61.5/2) log₁₀(1.5 / 0.00015) = 30.75 × 4 = <span class="ans-highlight">+123.00 mV</span><br>
+      Let g_Ca = 1, g_Na = 5, g_K = 500 (sum = 506):<br>
+      E_m = [500(−90.84) + 5(71.42) + 1(123.00)] / 506 = <span class="ans-highlight">−88.82 mV</span></div>
+      <p><strong>Part (b):</strong></p>
+      <div class="eq">Axon A: C_mA = (8 × 8.85×10⁻¹⁴) / (7.5×10⁻⁷) = 0.944 μF/cm² ⇒ τ_A = <span class="ans-highlight">0.944 ms</span>, λ_A = √(10⁻⁴×1000 / 200) = 0.02236 cm = <span class="ans-highlight">0.224 mm</span><br>
+      Axon B: C_mB = (8 × 8.85×10⁻¹⁴) / (1.5×10⁻⁴) = 0.00472 μF/cm² ⇒ τ_B = <span class="ans-highlight">0.944 ms</span>, λ_B = √(10⁻⁴×2×10⁵ / 200) = 0.3162 cm = <span class="ans-highlight">3.162 mm</span><br>
+      Axon B conducts much faster because λ is <strong>14.14× larger</strong> (200× higher R_m & 200× lower C_m → saltatory conduction)!</div>
+    `
+  },
+  {
+    id: 3, max: 4,
+    title: "Problem 3 — Muscle Physiology: Lever Velocity & Pennate Muscle Mechanics",
+    body: `
+      <p><strong>(a) [1.5 Marks]</strong> A professional baseball pitcher throws at <strong>144 km/h</strong>. Humeral head-to-ball distance = 88 cm; muscle insertion distance = 8 cm.</p>
+      <ol>
+        <li>Convert ball velocity to m/s and find required muscle shortening velocity v<sub>m,pro</sub> (in m/s).</li>
+        <li>An amateur pitcher (insertion = 8 cm, arm length = 72 cm) has v<sub>m,am</sub> = 2.5 m/s. Find the amateur's ball velocity (in km/h) and how many times faster the pro's muscles shortened.</li>
+      </ol>
+      <p><strong>(b) [2.5 Marks]</strong> A skeletal muscle has volume V = 30 cm³, fiber length L = 6 cm, σ<sub>max</sub> = 25 N/cm². Under zero load, fibers shorten 12% in 40 ms.</p>
+      <ol>
+        <li>For parallel fibers (θ = 0°), calculate F₀ (in N) and v<sub>max</sub> (in cm/s).</li>
+        <li>For pennation angle θ = 20° (using sheet convention), calculate maximum tendon force F<sub>tendon</sub> and tendon velocity v<sub>tendon</sub>.</li>
+        <li>If only 15% of fibers are recruited in the θ = 20° muscle, what force is delivered to the tendon?</li>
+      </ol>
+    `,
+    warn: "⚠️ تحذيرات التحويلات والاتفاقية: (1) للتحويل من km/h إلى m/s اقسم على 3.6 (والعكس اضرب في 3.6). (2) 40 ms = 0.040 s. (3) طبقاً لحل شيت د. منال الرسمي: F_tendon = F₀ cos(θ) و v_tendon = v_max cos(θ)!",
+    sol: `
+      <p><strong>Part (a):</strong></p>
+      <div class="eq">v_ball,pro = 144 / 3.6 = <span class="ans-highlight">40.0 m/s</span> ⇒ v_m,pro = 40.0 × (8/88) = <span class="ans-highlight">3.64 m/s</span><br>
+      v_ball,am = 2.5 × (72/8) = 22.5 m/s = 22.5 × 3.6 = <span class="ans-highlight">81.0 km/h</span><br>
+      Speed ratio = 3.6364 / 2.5 = <span class="ans-highlight">1.45× faster</span></div>
+      <p><strong>Part (b):</strong></p>
+      <div class="eq">Area = V/L = 30/6 = 5.0 cm² ⇒ F₀ = 25 × 5.0 = <span class="ans-highlight">125.0 N</span><br>
+      ΔL = 0.12 × 6 = 0.72 cm; Δt = 0.040 s ⇒ v_max = 0.72 / 0.040 = <span class="ans-highlight">18.0 cm/s</span><br>
+      θ = 20° (cos 20° = 0.93969): F_tendon = 125 × 0.93969 = <span class="ans-highlight">117.46 N</span> &nbsp;|&nbsp; v_tendon = 18 × 0.93969 = <span class="ans-highlight">16.91 cm/s</span><br>
+      15% recruitment: F_15% = 0.15 × 117.46 = <span class="ans-highlight">17.62 N</span></div>
+    `
+  },
+  {
+    id: 4, max: 4,
+    title: "Problem 4 — Cardiovascular System: Fick's Principle, Parallel Resistance & Flows",
+    body: `
+      <p><strong>(a) [2.0 Marks]</strong> During cycling, an athlete consumes <strong>V̇O₂ = 1.44 L O₂/min</strong>. Arterial [O₂]<sub>a</sub> = <strong>20.0 mL%</strong>, mixed venous [O₂]<sub>v</sub> = <strong>11.0 mL%</strong>, HR = 160 bpm, EDV = 150 mL.</p>
+      <ol>
+        <li>Calculate Cardiac Output (CO) in L/min.</li>
+        <li>Calculate Stroke Volume (SV) and End-Systolic Volume (ESV) in mL.</li>
+      </ol>
+      <p><strong>(b) [2.0 Marks]</strong></p>
+      <ol>
+        <li>A capillary bed has N = 500 identical vessels in parallel, each of resistance R = 4000 PRU. Find R<sub>eq</sub>.</li>
+        <li>At rest, MAP<sub>sys</sub> = 96 mmHg, R<sub>sys</sub> = 16 PRU; MAP<sub>pulm</sub> = 18 mmHg, R<sub>pulm</sub> = 3 PRU. Compare systemic and pulmonary flow rates and explain why they must be equal in steady state.</li>
+      </ol>
+    `,
+    warn: "⚠️ تحذيرات التحويلات: (1) mL% معناها mL O₂ لكل 100 mL دم ← اقسم على 100 (20 mL% = 0.20 و 11 mL% = 0.11)! (2) V̇O₂ معطى بـ L/min ← اضرب في 1000 ليصبح 1440 mL/min!",
+    sol: `
+      <p><strong>Part (a):</strong></p>
+      <div class="eq">V̇O₂ = 1440 mL/min; [O₂]_a = 0.20, [O₂]_v = 0.11 mL O₂/mL blood<br>
+      CO = 1440 / (0.20 − 0.11) = 1440 / 0.09 = 16,000 mL/min = <span class="ans-highlight">16.0 L/min</span><br>
+      SV = 16,000 / 160 = <span class="ans-highlight">100 mL</span> &nbsp;|&nbsp; ESV = EDV − SV = 150 − 100 = <span class="ans-highlight">50 mL</span></div>
+      <p><strong>Part (b):</strong></p>
+      <div class="eq">R_eq = R / N = 4000 / 500 = <span class="ans-highlight">8.0 PRU</span><br>
+      Q_sys = 96 / 16 = <span class="ans-highlight">6.0 L/min</span> &nbsp;|&nbsp; Q_pulm = 18 / 3 = <span class="ans-highlight">6.0 L/min</span> (Equal — both hearts pump in series in a closed loop!)</div>
+    `
+  },
+  {
+    id: 5, max: 4,
+    title: "Problem 5 — Respiratory System: High-Altitude Hypoxia & Laplace's Law",
+    body: `
+      <p><strong>(a) [2.5 Marks]</strong> An airplane cruises at 5500 m where P<sub>atm</sub> = <strong>380 mmHg</strong> (21% O₂), and the alveolar gas equation constant decreases from 863 to <strong>431.5 mmHg</strong>.</p>
+      <ol>
+        <li>Calculate outside dry P<sub>I,O2</sub> (ignoring water vapor).</li>
+        <li>If the cabin depressurizes with V̇O₂/V̇A = 0.06, calculate alveolar P<sub>A,O2</sub>.</li>
+        <li>Calculate alveolar P<sub>A,CO2</sub> if V̇CO₂ = <strong>210 mL/min</strong> and V̇A = <strong>3.5 L/min</strong>.</li>
+      </ol>
+      <p><strong>(b) [1.5 Marks]</strong> Two connected alveoli without surfactant have T = 50 dyne/cm, r₁ = <strong>200 μm</strong>, and r₂ = <strong>100 μm</strong>.</p>
+      <ol>
+        <li>Calculate P = 2T/r for both in dyne/cm² and mmHg (1 mmHg = 1333 dyne/cm²).</li>
+        <li>Which alveolus empties into which, and what substance prevents this in healthy lungs?</li>
+      </ol>
+    `,
+    warn: "⚠️ تحذيرات التحويلات: (1) وحّد وحدات V̇CO₂ و V̇A: 3.5 L/min = 3500 mL/min! (2) في قانون لابلاس T بوحدة dyne/cm ← حوّل أنصاف الأقطار من μm إلى cm (1 μm = 10⁻⁴ cm): r₁ = 0.02 cm و r₂ = 0.01 cm!",
+    sol: `
+      <p><strong>Part (a):</strong></p>
+      <div class="eq">P_I,O2 = 0.21 × 380 = <span class="ans-highlight">79.80 mmHg</span><br>
+      P_A,O2 = 79.80 − (0.06 × 431.5) = 79.80 − 25.89 = <span class="ans-highlight">53.91 mmHg</span><br>
+      P_A,CO2 = (210 / 3500) × 431.5 = 0.06 × 431.5 = <span class="ans-highlight">25.89 mmHg</span></div>
+      <p><strong>Part (b):</strong></p>
+      <div class="eq">Alveolus 1 (r₁ = 0.02 cm): P₁ = 2(50)/0.02 = <span class="ans-highlight">5000 dyne/cm² (3.75 mmHg)</span><br>
+      Alveolus 2 (r₂ = 0.01 cm): P₂ = 2(50)/0.01 = <span class="ans-highlight">10,000 dyne/cm² (7.50 mmHg)</span><br>
+      <strong>Smaller Alveolus 2 empties into larger Alveolus 1</strong> (atelectasis). Prevented by <strong>pulmonary surfactant</strong>.</div>
+    `
+  },
+  {
+    id: 6, max: 5,
+    title: "Problem 6 — Urinary / Renal System: 24-Hour Clearance & Severe Burn Starling Forces",
+    body: `
+      <p><strong>(a) [3.0 Marks]</strong> Over a <strong>24-hour period</strong>: Urine volume = <strong>1.44 L</strong>; U<sub>inulin</sub> = 120 mg%, P<sub>inulin</sub> = 1.0 mg%; U<sub>urea</sub> = 200 mmol/L, P<sub>urea</sub> = 5.0 mmol/L; U<sub>glucose</sub> = 0 mg%, P<sub>glucose</sub> = <strong>90 mg%</strong>.</p>
+      <ol>
+        <li>Calculate urine flow rate V̇<sub>u</sub> (in mL/min) and GFR (C<sub>inulin</sub>) in mL/min.</li>
+        <li>Calculate filtered load, excretion rate, and reabsorption rate of urea (in mmol/min).</li>
+        <li>Calculate daily filtered load and daily reabsorption of glucose (in g/day).</li>
+      </ol>
+      <p><strong>(b) [2.0 Marks]</strong> Normally, P<sub>GC</sub> = 55 mmHg, P<sub>BS</sub> = 15 mmHg, π<sub>GC</sub> = 30 mmHg, π<sub>BS</sub> = 0, GFR = 120 mL/min.</p>
+      <ol>
+        <li>Calculate normal Net Filtration Pressure (NFP) and filtration coefficient K<sub>f</sub>.</li>
+        <li>After a <strong>severe skin burn</strong>, albumin loss drops π<sub>GC</sub> to <strong>22 mmHg</strong>. Calculate new NFP and new GFR. Does GFR increase or decrease?</li>
+      </ol>
+    `,
+    warn: "⚠️ تحذيرات التحويلات (أكبر 3 أفخاخ في الكلى!): (1) 24 ساعة = 1440 دقيقة و 1.44 L = 1440 mL ⇒ V̇_u = 1.00 mL/min! (2) في اليوريا (mmol/L) حوّل mL/min إلى L/min بالقسمة على 1000! (3) الجلوكوز 90 mg% = 0.90 mg/mL، واضرب GFR في 1440 لتحصل على الجلوكوز باليوم ثم اقسم على 1000 للتحويل من mg إلى g!",
+    sol: `
+      <p><strong>Part (a):</strong></p>
+      <div class="eq">V̇_u = 1440 mL / 1440 min = <span class="ans-highlight">1.00 mL/min</span> &nbsp;|&nbsp; GFR = (120 × 1.00) / 1.0 = <span class="ans-highlight">120 mL/min</span><br>
+      Urea (GFR = 0.120 L/min, V̇_u = 0.001 L/min):<br>
+      FL = 0.120 × 5.0 = <span class="ans-highlight">0.60 mmol/min</span> | EX = 0.001 × 200 = <span class="ans-highlight">0.20 mmol/min</span> | REAB = <span class="ans-highlight">0.40 mmol/min</span><br>
+      Glucose: Daily GFR = 120 × 1440 = 172,800 mL/day; P_gluc = 0.90 mg/mL<br>
+      Daily FL = 172,800 × 0.90 = 155,520 mg/day = <span class="ans-highlight">155.52 g/day</span> | Reabsorbed = <span class="ans-highlight">155.52 g/day</span> (100%)</div>
+      <p><strong>Part (b):</strong></p>
+      <div class="eq">NFP_norm = 55 − 15 − 30 = <span class="ans-highlight">10.0 mmHg</span> &nbsp;|&nbsp; K_f = 120 / 10 = <span class="ans-highlight">12.0 mL/(min·mmHg)</span><br>
+      After burn: NFP_burn = 55 − 15 − 22 = <span class="ans-highlight">18.0 mmHg</span> &nbsp;|&nbsp; GFR_burn = 12.0 × 18.0 = <span class="ans-highlight">216 mL/min (INCREASES!)</span></div>
+    `
+  }
+];
+
+let mode = 'instant'; // 'instant' | 'exam'
+let examSubmitted = false;
+let userAnswers = new Array(MCQS.length).fill(null);
+let probScores = PROBLEMS.map(() => 0);
+let secondsLeft = 7200;
+let timerInterval = null;
+
+function renderMCQs() {
+  const container = document.getElementById('mcqContainer');
+  container.innerHTML = MCQS.map((item, idx) => `
+    <div class="q-card" id="qcard-${idx}">
+      <div class="section-tag">${item.sec} &bull; 0.5 Mark</div>
+      <div class="q-title">${idx + 1}. ${item.q}</div>
+      <div class="opts">
+        ${item.opts.map((o, oi) => `
+          <button class="opt-btn" id="opt-${idx}-${oi}" onclick="selectOpt(${idx}, ${oi})">
+            <span class="opt-letter">${String.fromCharCode(65 + oi)})</span>
+            <span>${o}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="trap-box" id="trap-${idx}">${item.trap}</div>
+    </div>
+  `).join('');
+}
+
+function renderProblems() {
+  const container = document.getElementById('probContainer');
+  container.innerHTML = PROBLEMS.map((p, idx) => `
+    <div class="prob-card">
+      <div class="prob-header">
+        <h3>${p.title}</h3>
+        <span class="prob-marks">${p.max} Marks</span>
+      </div>
+      <div class="prob-body">${p.body}</div>
+      <div class="prob-actions">
+        <button class="primary" onclick="toggleSol(${idx})" id="solBtn-${idx}">إظهار الحل النموذجي + تحذيرات التحويلات</button>
+        <div class="slider-wrap">
+          <label for="slider-${idx}" style="font-size:0.86rem; color:var(--muted);">Self-Grade:</label>
+          <input type="range" id="slider-${idx}" min="0" max="${p.max}" step="0.5" value="0" oninput="updateProbScore(${idx}, this.value)">
+          <strong id="sval-${idx}" style="min-width:52px; color:var(--green);">0.0 / ${p.max}</strong>
+        </div>
+      </div>
+      <div class="sol-box" id="sol-${idx}">
+        <div class="warn-ar">${p.warn}</div>
+        ${p.sol}
+      </div>
+    </div>
+  `).join('');
+}
+
+function selectOpt(qIdx, oIdx) {
+  if (mode === 'instant' && userAnswers[qIdx] !== null) return;
+  if (mode === 'exam' && examSubmitted) return;
+  userAnswers[qIdx] = oIdx;
+
+  if (mode === 'instant') {
+    revealQuestion(qIdx);
+  } else {
+    for (let i = 0; i < 4; i++) {
+      const btn = document.getElementById(`opt-${qIdx}-${i}`);
+      btn.classList.toggle('selected', i === oIdx);
+    }
+  }
+  updateScores();
+}
+
+function revealQuestion(qIdx) {
+  const correct = MCQS[qIdx].ans;
+  const chosen = userAnswers[qIdx];
+  const card = document.getElementById(`qcard-${qIdx}`);
+  card.classList.remove('correct-card', 'wrong-card');
+  if (chosen !== null) {
+    card.classList.add(chosen === correct ? 'correct-card' : 'wrong-card');
+  }
+  for (let i = 0; i < 4; i++) {
+    const btn = document.getElementById(`opt-${qIdx}-${i}`);
+    btn.classList.remove('selected', 'correct', 'wrong');
+    if (i === correct) btn.classList.add('correct');
+    else if (i === chosen) btn.classList.add('wrong');
+    btn.disabled = true;
+  }
+  document.getElementById(`trap-${qIdx}`).classList.add('show');
+}
+
+function setMode(newMode) {
+  mode = newMode;
+  examSubmitted = false;
+  userAnswers = new Array(MCQS.length).fill(null);
+  document.getElementById('modeInstant').classList.toggle('active-mode', mode === 'instant');
+  document.getElementById('modeExam').classList.toggle('active-mode', mode === 'exam');
+  document.getElementById('btnSubmitExam').style.display = (mode === 'exam') ? 'inline-block' : 'none';
+  renderMCQs();
+  updateScores();
+}
+
+function submitExam() {
+  examSubmitted = true;
+  for (let i = 0; i < MCQS.length; i++) revealQuestion(i);
+  updateScores();
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+function toggleSol(idx) {
+  const box = document.getElementById(`sol-${idx}`);
+  const btn = document.getElementById(`solBtn-${idx}`);
+  const shown = box.classList.toggle('show');
+  btn.textContent = shown ? 'إخفاء الحل النموذجي' : 'إظهار الحل النموذجي + تحذيرات التحويلات';
+}
+
+function updateProbScore(idx, val) {
+  probScores[idx] = parseFloat(val);
+  document.getElementById(`sval-${idx}`).textContent = `${probScores[idx].toFixed(1)} / ${PROBLEMS[idx].max}`;
+  updateScores();
+}
+
+function updateScores() {
+  let p1 = 0;
+  const countP1 = (mode === 'instant' || examSubmitted);
+  if (countP1) {
+    for (let i = 0; i < MCQS.length; i++) {
+      if (userAnswers[i] === MCQS[i].ans) p1 += 0.5;
+    }
+  }
+  const p2 = probScores.reduce((a, b) => a + b, 0);
+  const total = p1 + p2;
+  const pct = (total / 50) * 100;
+
+  document.getElementById('p1Score').textContent = p1.toFixed(1);
+  document.getElementById('p2Score').textContent = p2.toFixed(1);
+  document.getElementById('totalScore').textContent = total.toFixed(1);
+  document.getElementById('sumP1').textContent = p1.toFixed(1);
+  document.getElementById('sumP2').textContent = p2.toFixed(1);
+  document.getElementById('sumTotal').textContent = total.toFixed(1);
+  document.getElementById('sumPct').textContent = `${pct.toFixed(1)}%`;
+}
+
+function formatTime(s) {
+  const h = String(Math.floor(s / 3600)).padStart(2, '0');
+  const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+  const sec = String(s % 60).padStart(2, '0');
+  return `${h}:${m}:${sec}`;
+}
+function toggleTimer() {
+  const btn = document.getElementById('btnStartPause');
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    btn.textContent = 'Resume Timer';
+  } else {
+    timerInterval = setInterval(() => {
+      if (secondsLeft > 0) {
+        secondsLeft--;
+        const el = document.getElementById('timer');
+        el.textContent = formatTime(secondsLeft);
+        if (secondsLeft <= 600) el.classList.add('danger');
+      } else {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        if (mode === 'exam' && !examSubmitted) submitExam();
+        alert('Time is up! 2 hours completed.');
+      }
+    }, 1000);
+    btn.textContent = 'Pause Timer';
+  }
+}
+function resetTimer() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  secondsLeft = 7200;
+  const el = document.getElementById('timer');
+  el.textContent = formatTime(secondsLeft);
+  el.classList.remove('danger');
+  document.getElementById('btnStartPause').textContent = 'Start Timer';
+}
+
+renderMCQs();
+renderProblems();
+updateScores();
+</script>
+</body>
+</html>
