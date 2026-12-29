@@ -1,0 +1,437 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Physiology final quiz</title>
+<style>
+:root{color-scheme:light dark;--bg:#f2f6f8;--c:#fff;--t:#14313d;--m:#5b7079;--a:#0f6e78;--l:#d8e4e8;--g:#d8f2df;--gb:#2e8b57;--r:#fbe0dd;--rb:#c0453b}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a20;--c:#172830;--t:#e6f0f3;--m:#9db3bc;--a:#5cc3cc;--l:#2b424c;--g:#1c4530;--gb:#5fc389;--r:#512a2a;--rb:#e8837a}}
+*{box-sizing:border-box}body{margin:auto;max-width:46rem;padding:1rem;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,sans-serif}
+header{background:#0f4c5c;color:#fff;border-radius:18px;padding:1.2rem 1.4rem}h1{margin:0;font:700 1.7rem Georgia,serif}header p{margin:.2rem 0 0}
+button{font:inherit;color:inherit;background:var(--c);border:1.5px solid var(--l);border-radius:12px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--a)}
+nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:.6rem;margin:1rem 0}
+nav button{padding:.7rem;text-align:center;font-size:.9rem}nav span{display:block;font-size:2rem}
+nav .on{border:2.5px solid var(--a);font-weight:700}
+#bar{position:sticky;top:0;background:var(--bg);padding:.6rem 0;z-index:1}
+progress{width:100%;height:8px;accent-color:var(--a)}#s{margin:0;font-weight:600}
+h2{font:700 1.25rem Georgia,serif;border-bottom:3px solid var(--a);padding-bottom:.3rem;margin-top:1.8rem}
+section{background:var(--c);border:1px solid var(--l);border-radius:16px;padding:1rem;margin:.9rem 0}
+section p{margin:0 0 .6rem}section .q{font-weight:600}
+section{counter-reset:o}.o{display:block;width:100%;text-align:left;margin:.45rem 0;padding:.65rem .8rem;counter-increment:o}
+.o::before{content:counter(o,upper-alpha);display:inline-block;width:1.7rem;color:var(--a);font-weight:700}
+.o:hover{border-color:var(--a)}.y{background:var(--g);border-color:var(--gb)}.n{background:var(--r);border-color:var(--rb)}
+section .f{margin:.6rem 0 0;color:var(--m);font-weight:600}
+#restart{padding:.7rem 1.2rem;width:100%;margin:1rem 0 2rem}
+</style>
+<header><h1>Physiology final quiz</h1><p>Systems Physiology, SBEG103</p></header><nav id="nav"></nav><div id="bar"><p id="s" aria-live="polite"></p><progress id="pr" value="0" aria-label="Progress"></progress></div><main id="m"></main><button id="restart">Restart this quiz</button>
+<script>
+const L={
+"Cell physiology and homeostasis":[`
+Physiology is the study of how living systems:|Function|Are shaped|Are classified|Evolve
+Homeostasis means:|Keeping variables in a suitable range|Keeping everything fixed|Stopping all change|Amplifying every change
+Which is positive feedback?|Blood clotting|Temperature regulation|Glucose control|None of these
+Negative feedback:|Opposes a deviation|Reinforces a deviation|Ignores a deviation|Creates a new stimulus
+Which hormone drives childbirth contractions?|Oxytocin|Insulin|Glucagon|Adrenaline
+In a biological system, the sensor is the:|Receptor|Muscle|Gland|Response
+Which are biological actuators?|Muscles and glands|Receptors and skin|Brain and receptors|Bones and blood
+If body mass input equals output, the change in mass is:|Zero|Positive|Negative|Doubled
+ECF consists of:|Plasma and interstitial fluid|Plasma and cytosol|Cytosol only|Interstitial fluid and cytosol
+The main cation inside cells is:|Potassium|Sodium|Calcium|Chloride
+Which is high in ECF?|Sodium|Potassium|Protein|Magnesium
+ICF and ECF osmolarity is about:|300 mOsm/L|150 mOsm/L|600 mOsm/L|30 mOsm/L
+Which needs no carrier protein?|Simple diffusion|Facilitated diffusion|Primary active transport|Cotransport
+As the concentration difference nears zero, net flux:|Nears zero|Rises sharply|Stays maximal|Reverses forever
+A thicker alveolar membrane causes:|Less oxygen diffusion|More oxygen diffusion|No change|Active oxygen transport
+Glucose crossing by a carrier down its gradient is:|Facilitated diffusion|Simple diffusion|Primary active transport|Exocytosis
+Osmosis is the net movement of:|Water|Proteins|Sodium|Glucose
+Water moves by osmosis toward the side with:|Higher solute concentration|Lower solute concentration|No solute|Less osmotic pressure
+Osmolality is measured per:|Kilogram of solvent|Liter of solution|Liter of solvent|Gram of solute
+A cell in a hypotonic solution will:|Swell|Shrink|Stay the same|Pump out its nucleus
+Which saline is about isotonic?|0.9% NaCl|9% NaCl|0.09% NaCl|5% NaCl
+Tonicity depends mainly on:|Non-penetrating solutes|All penetrating solutes|Water volume only|Membrane color
+Energy for primary active transport comes from:|ATP directly|A stored gradient|Heat|Osmosis
+The Na+/glucose cotransporter is an example of:|Secondary active transport|Primary active transport|Simple diffusion|Endocytosis
+Which is primary active transport?|Na+/K+ ATPase|Ion channel|Osmosis|Pinocytosis
+Taking in large particles is:|Phagocytosis|Pinocytosis|Exocytosis|Diffusion
+Pinocytosis takes in:|Fluid|Large particles|Only gases|Only ions
+Neurotransmitter release happens by:|Exocytosis|Endocytosis|Osmosis|Phagocytosis
+Channel proteins often transport:|Ions|Large particles|Cell debris|Vesicles
+The Na+/K+ pump does NOT directly perform:|Endocytosis of proteins|Creation of ion gradients|Support of resting potential|Cell volume regulation`,`
+Homeostasis means no change at all.|F|Variables stay within a range.
+Positive feedback continues until a stop signal or event ends.|T
+Facilitated diffusion uses ATP.|F|It is passive.
+Molecules stop moving at diffusion equilibrium.|F|Only net flux is zero.
+The solute crosses the membrane during osmosis.|F|Water moves.
+A hypertonic solution makes cells shrink.|T
+Active transport moves substances against a gradient.|T
+Secondary active transport splits ATP directly at the cotransporter.|F|It uses a stored gradient.
+Osmolarity and osmolality are exactly the same quantity.|F|Per liter solution vs per kg solvent.
+Protein concentration is higher inside cells.|T`],
+"Central and peripheral nervous system":[`
+The appendicular skeleton relates to the:|Limbs and attachments|Head and neck|Trunk|Internal organs
+Viscera are:|Internal organs|Limb bones|Skin receptors|Nerve sheaths
+A receptor converting a stimulus to an electrical signal is:|Transduction|Perception|Relay|Propagation
+Which receptors report body position?|Proprioceptors|Nociceptors|Chemoreceptors|Photoreceptors
+Which receptors respond to pain?|Nociceptors|Baroreceptors|Thermoreceptors|Photoreceptors
+Which receptors sense blood pressure?|Baroreceptors|Nociceptors|Photoreceptors|Thermoreceptors
+Auditory signals reach which cortex?|Temporal|Occipital|Frontal|Cerebellar
+Visual signals reach which cortex?|Occipital|Temporal|Parietal|Frontal
+A stronger stimulus is mainly coded by:|Higher firing rate|Taller action potential|Longer axon|Slower firing
+Pressure on the receptor makes the membrane leaky to:|Na+|Cl-|Ca++|Proteins
+Which cells can generate action potentials?|Neurons and muscle cells|Only neurons|All body cells|Bone and cartilage cells
+The rising phase is mainly due to:|Na+ entering|K+ leaving|Cl- leaving|Na+ leaving
+Repolarization is mainly due to:|K+ leaving|Na+ entering|K+ entering|Ca++ leaving
+The threshold is about:|−55 mV|+55 mV|−5 mV|−150 mV
+The neuron's decision-making center is the:|Axon hillock|Axon terminal|Node of Ranvier|Myelin sheath
+During the absolute refractory period:|No stimulus can fire it|A strong stimulus can fire it|Any stimulus can fire it|Na+ channels are all ready
+During the relative refractory period, firing needs:|A stronger stimulus|A weaker stimulus|No stimulus|Myelin removal
+All-or-none means that above threshold the spike has:|A fixed amplitude|A size set by the stimulus|No fixed duration|Two directions
+The connective tissue around each axon is the:|Endoneurium|Perineurium|Epineurium|Myocardium
+The perineurium surrounds:|Fascicles|Single axons|The whole nerve|The spinal cord
+Which cells form myelin in peripheral nerves?|Schwann cells|Osteocytes|Fibroblasts|Myocytes
+Saltatory conduction happens in:|Myelinated axons|Unmyelinated axons|Dendrites only|Muscle tendons
+Which would conduct fastest?|Large, myelinated, warm|Small, myelinated, cold|Large, unmyelinated, cold|Small, unmyelinated, warm
+Afferent fibers carry signals:|Toward the CNS|Away from the CNS|Only to muscles|Only to glands
+Motor fibers carry signals:|From CNS to muscles|From skin to CNS|From receptors to brain|From muscles to skin
+Which records the heart's electrical activity?|ECG|EEG|EMG|fMRI
+EMG records activity of:|Muscles|Brain|Heart valves|Bones
+A pacemaker is used to:|Regulate heart rhythm|Record brain waves|Image the brain|Measure nerve diameter
+Neurofeedback works by:|Showing brain activity to the user|Cutting motor nerves|Replacing myelin|Blocking receptors
+The parasympathetic pathway is mainly:|Calming|Arousing|Voluntary|Sensory only`,`
+Sensory nerves are efferent.|F|They are afferent.
+An action potential can start below threshold if it lasts long.|F|Following the lecture, below threshold gives nothing.
+The refractory period helps keep propagation one way.|T
+The relative refractory period comes with hyperpolarization.|T
+Smaller axons conduct faster than larger ones.|F|Larger are faster.
+Warmer nerves conduct faster.|T
+Depolarization lowers firing frequency.|F|It raises it.
+Sodium channels are concentrated at nodes of Ranvier in myelinated axons.|T
+A stronger stimulus gives a bigger action potential.|F|It raises firing rate, not size.
+Synapses can modify signals between neurons.|T`],
+"Cardiovascular system":[`
+Which chambers do the main pumping?|Ventricles|Atria|Septum|Valves
+Pulmonary circulation is driven by the:|Right heart|Left heart|Left atrium only|Aorta
+Which vessels bring blood into the left atrium?|Pulmonary veins|Pulmonary arteries|Vena cavae|Aorta
+S1 is caused by closure of the:|AV valves|Semilunar valves|Venous valves|Aortic valve only
+S2 is caused by closure of the:|Semilunar valves|AV valves|Septum|Mitral valve only
+The natural pacemaker is the:|SA node|AV node|Bundle of His|Purkinje fibers
+The AV node delays the impulse by about:|0.1 s|1 s|0.001 s|10 s
+Generating impulses spontaneously is called:|Automaticity|Conductivity|Contractility|Compliance
+The P wave represents:|Atrial depolarization|Ventricular depolarization|Valve closure|Ventricular filling
+The QRS complex represents:|Ventricular depolarization|Atrial depolarization|AV delay only|Atrial filling
+Baroreceptors are located in the:|Carotid sinus and aortic arch|Medulla and pons|SA and AV nodes|Atria and lungs only
+Central chemoreceptors are sensitive to:|pH around them|Arterial stretch|Body position|Sound
+The cardiovascular control center is in the:|Medulla|Cerebellum|SA node|Cerebrum
+High blood pressure triggers:|Parasympathetic slowing|Sympathetic speeding|Higher contractility|No reflex
+Which transmitter slows the SA node?|Acetylcholine|Norepinephrine|Adrenaline|Insulin
+Fast blood pressure correction is mainly by the:|Baroreflex|Bone marrow|Kidney growth|Frank–Starling law only
+Frank–Starling: more venous return gives:|Stronger contraction|Weaker contraction|Slower filling|No change
+The Anrep effect responds to increased:|Afterload|Heart rate|Temperature|Blood oxygen
+The Bowditch effect responds to increased:|Heart rate|Afterload|Venous pH|Valve size
+Main determinant of diastolic muscle stiffness:|Titin|Actin|Myosin|Troponin
+The flow equation is:|Q = ΔP / R|Q = ΔP × R|Q = R / ΔP|Q = ΔP + R
+In the Ohm's law analogy, current matches:|Blood flow|Pressure difference|Resistance|Blood volume
+A smartwatch PPG sensor detects:|Blood volume changes|Heart electrical activity|Valve sounds|Blood pH
+For intermittent palpitations, a good choice is:|Holter monitor|One short ECG only|Mechanical CPR|Stethoscope once
+An ICD is used to:|Treat dangerous arrhythmias|Image the valves|Measure blood sugar|Replace the aorta
+Cardiac resynchronization paces:|Both ventricles|Only the atria|The AV valves|The aorta
+The LUCAS device provides:|Automated chest compressions|Kidney filtration|Lung imaging|Blood typing
+Local arteriole dilation is triggered by:|Low O2 and high CO2|High O2 and low CO2|Low K+ and low CO2|High O2 and high pH
+The mitral valve is also called:|Bicuspid|Tricuspid|Pulmonary|Aortic
+Diastole means:|Relaxation and filling|Contraction and ejection|Valve damage|Electrical firing`,`
+The right heart carries oxygenated blood to the body.|F|It sends deoxygenated blood to the lungs.
+Atria are the main pumping chambers.|F|Ventricles are.
+The SA node fires about 60–100 times per minute.|T
+The ECG records mechanical pumping force directly.|F|ECG records electrical activity.
+Frank–Starling needs no nerve or hormone signal.|T
+Baroreceptors respond to arterial wall stretch.|T
+The baroreflex is positive feedback.|F|It is negative feedback.
+One normal short ECG rules out any arrhythmia.|F|Intermittent events can be missed.
+Vascular resistance opposes blood flow.|T
+Long-term blood pressure control is mainly by vasoactive compounds.|T`],
+"Respiratory system":[`
+The lower respiratory tract starts at the:|Trachea|Nose|Pharynx|Nasal chamber
+Gas exchange happens in the:|Alveoli|Bronchi|Trachea|Larynx
+Which is a shared passage for air and food?|Pharynx|Trachea|Bronchus|Alveolus
+During quiet inspiration the diaphragm:|Contracts and flattens|Relaxes and domes|Stays still|Moves air by ATP pumps
+Quiet expiration is mainly:|Passive|Active|Voluntary only|Driven by neck muscles
+Lung compliance is:|ΔV/ΔP|ΔP/ΔV|ΔP × ΔV|1/r⁴
+Pulmonary fibrosis causes:|Low compliance|High compliance|Less breathing effort|No change
+If airway radius is halved, resistance rises about:|16 times|2 times|4 times|8 times
+Surfactant mainly:|Lowers surface tension|Raises surface tension|Carries oxygen|Kills bacteria
+Collapse of alveoli is called:|Atelectasis|Fibrosis|Apnea|Stenosis
+Diffusion decreases when the membrane:|Gets thicker|Gets thinner|Has more area|Has a bigger gradient
+"Total pressure is the sum of partial pressures" is:|Dalton's law|Fick's law|Boyle's law|Starling's law
+One haemoglobin binds up to:|Four O2|One O2|Two O2|Eight O2
+A right shift of the O2 curve means:|More unloading to tissues|Higher O2 affinity|Less CO2 present|Lower temperature
+Which causes a right shift?|Low pH|High pH|Low CO2|Low temperature
+The breathing controller is in the:|Medulla and pons|Cerebellum|Lungs|Carotid bodies
+The main normal drive to breathe relates to:|CO2|Nitrogen|O2 excess|Glucose
+Peripheral chemoreceptors are in:|Carotid and aortic bodies|Alveolar walls|Diaphragm|Nasal cavity
+Tidal volume is about:|500 mL|1,200 mL|3,000 mL|150 mL
+Air left after maximal expiration is:|Residual volume|Tidal volume|Expiratory reserve|Inspiratory reserve
+Spirometry measures air:|Volume and speed|pH and gases|Temperature only|Saturation only
+An incentive spirometer mainly measures:|Inhaled air|Exhaled VOCs|Blood gases|Airway heat
+A pulse oximeter uses:|Red and infrared light|Ultrasound|X-rays|Electrical current
+The Clark electrode measures:|PaO2|PaCO2|pH|Bicarbonate
+A volume-targeted ventilator delivers a preset:|Tidal volume|Airway pressure|Oxygen saturation|Breath sound
+An e-nose analyses:|Volatile compounds in breath|Blood cells|Lung sounds|Chest movement
+EIT images lung ventilation using:|Small electric currents|Ionizing radiation|Strong magnets|Injected dye
+ECMO does what?|Oxygenates blood outside the body|Splints the trachea|Records cough|Delivers inhaled drugs
+VA ECMO supports:|Heart and lungs|Lungs only|Kidneys only|Liver only
+Lung-on-a-chip mainly models the:|Alveolar–capillary barrier|Nasal cartilage|Vocal cords|Rib joints`,`
+Quiet expiration needs strong muscle contraction.|F|It is passive.
+Surfactant is secreted by alveolar cells.|T
+Gases move from low to high partial pressure.|F|High to low.
+A left shift favours O2 loading in the lungs.|T
+Pulse oximetry is invasive.|F|It is optical and non-invasive.
+Motion can affect pulse oximeter readings.|T
+Bronchoconstriction lowers airway resistance.|F|It raises it.
+The residual volume can be fully exhaled with effort.|F|It remains in the lungs.
+Blood gas analysers commonly use arterial samples.|T
+Smart masks are still an emerging technology.|T`],
+"Renal (urinary) system":[`
+The functional unit of the kidney is the:|Nephron|Ureter|Renal pelvis|Capsule
+Each kidney has about:|1 million nephrons|1,000 nephrons|10,000 nephrons|1 billion nephrons
+Filtration occurs at the:|Glomerulus|Loop of Henle|Collecting duct|Bladder
+Reabsorption moves substances:|Tubule to blood|Blood to tubule|Bladder to kidney|Blood to Bowman's capsule
+Secretion moves substances:|Capillaries to tubule|Tubule to capillaries|Ureter to blood|Bladder to urethra
+GFR is about:|125 mL/min|12 mL/min|1,250 mL/min|1 mL/min
+Share of filtrate reabsorbed is about:|99%|50%|10%|75%
+Share of cardiac output to kidneys:|20–25%|1–2%|50–60%|5%
+Which hormone is released by the kidney?|Erythropoietin|Oxytocin|Insulin|Thyroxine
+Erythropoietin stimulates:|Red cell production|Urine flow|Sodium loss|Bone resorption
+ADH makes the collecting duct:|Permeable to water|Impermeable to water|Secrete glucose|Contract
+Aldosterone increases:|Na+ reabsorption|Na+ secretion|K+ reabsorption|Water loss
+The loop of Henle builds a:|Medullary salt gradient|Cortical protein gradient|Bladder pressure|Glucose store
+Ureters move urine mainly by:|Peristalsis|Gravity only|Skeletal muscle|Cilia
+The detrusor is:|Smooth muscle|Skeletal muscle|Cardiac muscle|A ligament
+Which sphincter is voluntary?|External|Internal|Both|Neither
+Which nerve controls the external sphincter?|Pudendal|Pelvic|Hypogastric|Vagus
+Which nerve contracts the detrusor?|Pelvic|Pudendal|Hypogastric|Phrenic
+Sympathetic output during storage:|Relaxes the detrusor|Contracts the detrusor|Opens the bladder neck|Starts voiding
+The micturition sensors are:|Bladder stretch receptors|Urethral photoreceptors|Skin thermoreceptors|Muscle spindles
+Which opposes glomerular filtration?|Plasma protein osmotic pull|Arterial blood pressure|Higher inflow|Membrane area
+Protein leaking into urine suggests:|Nephrotic syndrome|Incontinence|Normal filtration|Urine retention
+Which disease progresses over months to years?|Chronic kidney disease|Acute kidney injury|Nephrotic flare|Reflux
+Which law relates bladder wall tension to filling?|Laplace|Nernst|Fick|Dalton
+Flow through the urethra depends strongly on:|Radius|Color|Urine glucose|Nephron number
+Dialyzer solute removal relies mainly on:|Diffusion across a membrane|Active transport by pumps in cells|Phagocytosis|Peristalsis
+WAK stands for:|Wearable artificial kidney|Water absorbing kidney|Whole acute kidney|Wireless analysis kit
+A smart catheter TiO2 coating aims to:|Kill bacteria with light|Measure GFR|Dissolve stones|Contract the bladder
+Kidney-on-a-chip is used to:|Model nephron functions|Replace transplants today|Store urine|Image the ureter
+Female urethra length is about:|4 cm|20 cm|30 cm|12 cm`,`
+Both kidneys are always needed to survive.|F|One healthy kidney can compensate.
+Most filtrate leaves the body as urine.|F|About 99% is reabsorbed.
+The ureter entry into the bladder helps prevent reflux.|T
+The bladder stores large volumes with little pressure rise.|T
+The internal sphincter is skeletal muscle.|F|It is smooth muscle.
+The kidney is also an endocrine gland.|T
+Filtration is driven by glomerular blood pressure.|T
+The pudendal nerve is part of the autonomic system.|F|It is somatic.
+The renal system contains real electronic circuits naturally.|F|It only behaves like a control system.
+The male urethra is longer than the female urethra.|T`],
+"Musculoskeletal system":[`
+Which fiber gives connective tissue its tensile strength?|Collagen|Elastin|Actin|Myosin
+Which component absorbs water and raises compression strength?|Proteoglycans|Elastin|Hydroxyapatite|Collagen type I
+The inorganic part of bone is mainly:|Calcium phosphate|Collagen type I|Chondroitin sulfate|Elastin
+The main collagen in most cartilage is:|Type II|Type I|Type III|Type IV
+Which tissue is avascular?|Cartilage|Bone|Muscle|Tendon
+Cartilage cells are called:|Chondrocytes|Osteocytes|Tenocytes|Myocytes
+A tendon connects:|Muscle to bone|Bone to bone|Muscle to muscle|Cartilage to bone
+A ligament connects:|Bone to bone|Muscle to bone|Muscle to nerve|Tendon to muscle
+Blood cells are produced in:|Bone marrow|Articular cartilage|Synovial membrane|Tendon sheaths
+Which minerals are stored in bone?|Calcium and phosphorus|Iron and iodine|Sodium and chloride|Zinc and copper
+"Bone adapts to the stress placed on it" is:|Wolff's law|Hooke's law|Starling's law|Newton's law
+Prolonged bed rest mainly causes:|Negative bone remodeling|Positive bone remodeling|Higher bone stiffness|No change in bone
+Which cell builds bone?|Osteoblast|Osteoclast|Chondrocyte|Fibroblast
+In osteoporosis:|Resorption exceeds formation|Formation exceeds resorption|Both remain equal|Only cartilage is lost
+A uniaxial joint moves in:|One plane|Two planes|Three planes|No plane
+Which is a biaxial joint?|Metacarpophalangeal|Elbow|Hip|Shoulder
+Which is a multiaxial joint?|Hip|Knee|Elbow|Ankle
+A hinge joint mainly allows:|Flexion and extension|Rotation only|Gliding only|Movement in three planes
+Which joint is a saddle joint?|Carpometacarpal|Atlantoaxial|Acromioclavicular|Elbow
+A pivot joint allows:|Rotation only|Gliding only|Flexion only|All movements
+The atlantoaxial joint is a:|Pivot joint|Plane joint|Saddle joint|Hinge joint
+The acromioclavicular joint is a:|Plane joint|Pivot joint|Condyloid joint|Ball and socket
+The wrist joint is:|Condyloid|Hinge|Pivot|Saddle
+Which structures mainly absorb shock in joints?|Cartilage and synovial fluid|Tendons and marrow|Ligaments and nerves|Compact bone and tendons
+Tendons are also called the:|Series elastic component|Parallel elastic component|Contractile component|Passive joint capsule
+The patella is an example of a:|Sesamoid bone|Flat ligament|Pivot surface|Cartilage disc
+Tendon elastic recoil is linked to:|Wavy collagen crimps|Calcium release|Osteoclast activity|Synovial pressure
+Some tendons can return what share of stored energy?|Over 90%|About 10%|About 30%|Under 50%
+Ligaments are passive stabilizers because they:|Need no ATP|Contract slowly|Have no receptors|Attach to muscles
+Ligaments help proprioception through:|Mechanoreceptors|Chondrocytes|Myofibrils|Osteoblasts`,`
+Elastin helps tissue return to its original shape.|T
+Bone is about 65% organic material.|F|65% is inorganic.
+Cartilage is mostly water.|T
+Ligaments and tendons have a rich blood supply.|F|Both have poor supply.
+Muscle has very little extracellular matrix.|T
+Osteoclasts build new bone.|F|They resorb it; osteoblasts build.
+Exercise can make bone stronger and stiffer.|T
+The knee is classed as a ball and socket joint.|F|It is a hinge joint.
+Ligaments limit motion at the end of the physiological range.|T
+Tendons may extend into muscle and allow pennation.|T`],
+"Muscle physiology":[`
+The autonomic nervous system is a division of the:|Peripheral nervous system|Central nervous system|Cerebellum|Spinal cord gray matter
+Which is a sympathetic effect?|Airway dilation|Slower heart rate|More digestion|Airway constriction
+Which is a parasympathetic effect?|Slower heart rate|Faster heart rate|Dilated airways|Blood shifted to muscles
+Which best assesses autonomic balance?|Heart rate variability|EMG|Nerve conduction study|Functional MRI
+Galvanic skin response measures:|Skin conductance|Nerve speed|Brain blood flow|Muscle length
+Respiratory sinus arrhythmia can indicate:|Vagal activity|Somatic activity|Cerebellar damage|Muscle fatigue
+A nerve conduction study measures:|Impulse speed and strength|Heart muscle activity|Brain blood flow|Muscle oxygen level
+In the knee-jerk reflex, the response is:|Lower leg extension|Lower leg flexion|Hip rotation|Ankle inversion
+Which coordinates movement and aids motor learning?|Cerebellum|Brainstem|Spinal nerves|Cerebrum only
+Breathing and cardiovascular control rely on the:|Brainstem|Cerebellum|Motor cortex|White matter
+After stroke, another region taking over speech shows:|Functional plasticity|Structural loss only|Spinal reflex|Autonomic balance
+Which records magnetic fields of brain activity?|MEG|EEG|ECoG|PET
+Which is a non-invasive electrical recording?|EEG|ECoG|Intracortical array|Deep implant
+The correct BCI sequence is:|Record, classify, command|Command, record, classify|Classify, command, record|Record, command, classify
+Which muscle is involuntary and striated?|Cardiac|Skeletal|Smooth|None of these
+The prime mover is the:|Agonist|Antagonist|Stabilizer|Synergist
+A muscle that reduces unwanted movement is a:|Synergist|Antagonist|Prime mover|Sensory fiber
+The smallest functional unit of a muscle fiber is the:|Sarcomere|Fascicle|Myofibril|Motor cortex
+Which ion exposes actin binding sites?|Calcium|Sodium|Potassium|Chloride
+Holding a bag still with a bent elbow is mainly:|Isometric|Concentric|Eccentric|Passive
+Slowly lowering a dumbbell uses the biceps:|Eccentrically|Concentrically|Isometrically|Passively
+Positive mechanical work occurs in:|Concentric contraction|Eccentric contraction|Isometric contraction|Passive stretch
+Compared with parallel fibers, pennation allows:|More fibers in an area|Full force per fiber along tendon|Longer filaments|No angle to the tendon
+The moment arm is the perpendicular distance from the line of action to the:|Joint center of rotation|Muscle belly|Tendon end|Bone midpoint
+For the same force, a larger moment arm gives:|Larger joint moment|Smaller joint moment|Same joint moment|Zero moment
+Active force is greatest:|Near optimal length|At the shortest length|At maximal stretch|At any length equally
+Optimal sarcomere length is about:|2.1–2.2 μm|1.2–1.3 μm|3.0–3.2 μm|3.6–3.8 μm
+As a muscle is stretched further, passive force:|Increases|Decreases|Stays zero|Stays constant
+As shortening velocity increases, contractile force:|Decreases|Increases|Doubles|Stays constant
+Maximum muscle force is related to:|Physiological cross-sectional area|Skin conductance|Tendon color|Bone mineral density`,`
+The somatic system mainly controls voluntary skeletal muscle.|T
+Sympathetic activity stimulates digestion.|F|Parasympathetic does.
+Spinal reflexes need conscious brain control first.|F|They can occur without it.
+EEG is more invasive than ECoG.|F|ECoG is more invasive.
+Practice can strengthen neural pathways.|T
+A BCI requires normal muscle output to work.|F|It bypasses muscle and speech.
+Actin and myosin filaments shorten during contraction.|F|They slide; they do not shorten.
+Muscle lengthens while active in eccentric contraction.|T
+Contractile force is highest at zero velocity.|T
+Too short and too long sarcomeres both reduce active force.|T`],
+"Mixed review (all systems)":[`
+During exercise, which rises to meet oxygen demand?|Ventilation and cardiac output|Residual volume only|Urine output only|Vessel resistance alone
+In the engineering analogy, the brain or endocrine system is the:|Controller|Sensor|Actuator|Output
+When a disturbance occurs, negative feedback aims to make the deviation:|Approach zero|Grow rapidly|Double|Stay unchanged
+Which is higher inside cells than outside?|Mg++|Na+|Cl-|HCO3-
+Which crosses membranes by simple diffusion?|CO2|Glucose by carrier|Large proteins|Cell debris
+A hypertonic IV fluid would make red cells:|Lose water|Gain water|Burst at once|Stay unchanged
+Which process needs vesicles?|Insulin secretion|Oxygen entry|Osmosis|Ion channel flow
+Which pump helps set up secondary transport?|Na+/K+ pump|Aquaporin|Leak channel|Glucose carrier
+Which receptor detects temperature?|Thermoreceptor|Baroreceptor|Proprioceptor|Photoreceptor
+The first step from stimulus to perception is:|Transduction|Relay|Perception|Transmission to brain
+The outermost sheath of a whole nerve is the:|Epineurium|Endoneurium|Perineurium|Myelin
+Gaps in the myelin sheath are called:|Nodes of Ranvier|Synaptic vesicles|Fascicles|Axon hillocks
+Sustained K+ efflux after a spike causes:|Hyperpolarization|Depolarization|Threshold|Transduction
+Which technology uses nerve signals to control an artificial limb?|Neuroprosthetics|Pulse oximetry|Spirometry|Dialysis
+A prosthetic hand needs which signal to move?|Motor|Sensory|Visual|Autonomic only
+Blood leaves the right ventricle through which valve?|Pulmonary|Aortic|Mitral|Tricuspid
+Which valve lies between right atrium and right ventricle?|Tricuspid|Bicuspid|Aortic|Pulmonary
+After the AV node, the impulse goes to the:|Bundle of His|SA node|Atrial wall only|Carotid sinus
+S3 is linked to:|Rapid ventricular filling|Atrial systole|AV valve closure|Semilunar closure
+Low blood pressure makes the baroreflex:|Raise heart rate|Lower heart rate|Stop the SA node|Dilate all vessels
+If resistance rises and ΔP is unchanged, flow:|Falls|Rises|Stays the same|Reverses
+Which senses that a pacemaker patient is active?|Rate-responsive sensor|Stethoscope|Spirometer|Clark electrode
+A digital heart model built from one patient's data is a:|Digital twin|Phonocardiogram|Holter|Organoid
+Which warms and humidifies inhaled air?|Nasal chamber|Alveoli|Diaphragm|Bronchioles
+The voice box is the:|Larynx|Pharynx|Trachea|Bronchus
+Which muscle group helps the diaphragm in quiet inspiration?|External intercostals|Abdominals|Biceps|Quadriceps
+The dorsal respiratory group mainly provides:|Inspiratory drive|Forced coughing only|Gas diffusion|Surfactant
+Which measures breathing rate on a wearable?|Chest strain sensor|Glass electrode|Dialyzer|EMG of the calf
+The Severinghaus electrode measures:|PaCO2|PaO2|SpO2|Temperature
+Which device images small peripheral lung lesions for sampling?|Robotic bronchoscope|Incentive spirometer|Pulse oximeter|Nebuliser
+Kidneys lie in which space?|Retroperitoneal|Thoracic|Cranial|Pericardial
+The renal pelvis leads into the:|Ureter|Urethra|Glomerulus|Loop of Henle
+The glomerulus plus Bowman's capsule is the:|Renal corpuscle|Renal pyramid|Collecting duct|Renal pelvis
+Which is NOT a main step of urine formation?|Peristalsis|Filtration|Reabsorption|Secretion
+Renin is mainly involved in:|Blood pressure regulation|Red cell production|Bone formation only|Urine storage
+Which center helps coordinate voiding?|Pontine micturition center|Motor speech area|Medullary heart center|Cerebellar cortex
+The neurotransmitter of the hypogastric pathway is:|Norepinephrine|Nicotine|Dopamine|Serotonin
+Damage to the external sphincter mainly affects:|Voluntary continence|Filtration rate|Erythropoietin|Ureter length
+Which dialysis type uses the abdominal lining?|Peritoneal dialysis|Hemodialysis|WAK only|Hemofiltration chip
+Which tissue has mostly a gel-like matrix with chondroitin sulfate?|Cartilage|Bone|Muscle|Tendon
+Hydroxyapatite gives bone its:|Hardness|Elastic recoil|Blood supply|Contractility
+Which cell maintains tendons?|Fibroblast|Osteoclast|Chondrocyte|Neuron
+The synovial membrane lines the joint capsule around the:|Joint cavity|Bone marrow|Muscle belly|Tendon core
+The shoulder has how many planes of motion?|Three|One|Two|None
+The elbow is what shape of joint?|Hinge|Saddle|Plane|Condyloid
+A plane joint allows bones to:|Glide|Only rotate|Stay fused|Move like a ball
+Poor blood supply suggests a ligament injury will likely heal:|Slowly|Very fast|Instantly|Faster than muscle
+Regular weight training will most likely make bone:|Stronger|More porous|Less stiff|Unchanged
+Which raises the risk of fractures?|Osteoporosis|Positive remodeling|Regular walking|Higher bone mass
+Before running from danger, pupils will:|Dilate|Constrict|Close|Not change
+Digestion after a meal is supported by the:|Parasympathetic system|Sympathetic system|Somatic system|Cerebellum
+Sweat testing mainly reflects:|Sympathetic function|Somatic motor strength|Brain anatomy|Bone density
+Dizziness on standing suggests testing the:|Autonomic system|Skeletal system|Renal pelvis|Visual cortex only
+The spinal cord's descending signals are mainly:|Motor|Sensory|Visual|Hormonal
+Reasoning and memory belong mainly to the:|Cerebrum|Cerebellum|Brainstem|Spinal cord
+Poor movement coordination points to the:|Cerebellum|SA node|Alveoli|Medullary pyramid of kidney
+Learning a skill that forms new synapses is:|Structural plasticity|A spinal reflex|Saltatory conduction|Homeostatic failure
+Which records directly from the brain surface?|ECoG|EEG|ECG|EMG
+fMRI mainly gives information from:|Blood flow changes|Scalp voltage|Magnetic fields of neurons|Muscle tension
+Which muscle type is in organ walls like the colon?|Smooth|Skeletal|Cardiac|Striated voluntary
+The muscle producing the opposite action is the:|Antagonist|Agonist|Synergist|Stabilizer
+A muscle fixing one segment so another moves is a:|Stabilizer|Antagonist|Prime mover|Receptor
+The power stroke of myosin uses:|ATP|Oxygen directly|Collagen|Sodium pumps only
+In a concentric biceps curl, the biceps:|Shortens|Lengthens|Stays the same length|Relaxes fully
+Walking downhill, the quadriceps mainly work:|Eccentrically|Concentrically|Without tension|As smooth muscle
+The deltoid's architecture is:|Multipennate|Fusiform|Circular|Parallel
+The orbicularis oculi is:|Circular|Bipennate|Convergent|Fusiform
+A very heavy lift must be done:|Slowly|Very fast|With no tension|Only eccentrically
+The sequence of muscle contraction begins with:|A motor signal|Calcium reuptake|Filament sliding|Power stroke
+Factors setting muscle force include:|Fiber type and motor units|Urine pH|Valve closure|Lung compliance`,`
+The human body can keep variables in range despite changes.|T
+Water movement in osmosis affects cell volume.|T
+Receptor-mediated endocytosis targets specific molecules.|T
+An isotonic solution causes large net water movement.|F|No net movement.
+Positive feedback reduces the deviation from the set point.|F|It amplifies it.
+The axon hillock sums inputs from dendrites.|T
+Unmyelinated axons use saltatory conduction.|F|Continuous conduction.
+FES activates nerves and muscles for rehabilitation.|T
+C fibers are fast myelinated fibers.|F|They are slow and unmyelinated.
+The septum separates the left and right heart.|T
+Semilunar valves sit at the exits of the ventricles.|T
+The AV node delay lets the atria fill the ventricles.|T
+Norepinephrine from sympathetic nerves slows the heart.|F|It speeds it up.
+Peripheral chemoreceptors respond to O2, CO2 and pH.|T
+The trachea divides into two bronchi.|T
+Higher lung compliance means lungs are harder to expand.|F|Easier to expand.
+Higher temperature increases haemoglobin affinity for O2.|F|It lowers affinity.
+A nebuliser's aerosol size affects lung deposition.|T
+Ureters rely only on gravity.|F|They use peristalsis.
+ADH reduces water reabsorption.|F|It increases it.
+Plasma albumin helps drive filtration outward.|F|Its osmotic pull opposes it.
+Acute kidney injury is a sudden fall in function.|T
+Tendons transmit muscle force to bone.|T
+Cartilage heals quickly because it has many vessels.|F|It is avascular.
+The hip is both mobile and able to be stable.|T
+HRV looks at beat-to-beat variation.|T
+The knee-jerk tap stretches the quadriceps.|T
+Sarcomeres give skeletal muscle its striations.|T
+Passive tension is greatest in a very shortened muscle.|F|It rises with stretch.
+Greater pennation sends more of each fiber's force along the tendon.|F|Less per fiber.`],
+};
+const I={"Cell physiology and homeostasis":"🧫","Central and peripheral nervous system":"🧠","Muscle physiology":"⚡","Musculoskeletal system":"🦴","Cardiovascular system":"❤️","Respiratory system":"🫁","Renal (urinary) system":"💧","Mixed review (all systems)":"🎯"};
+let cur=Object.keys(I)[0],right,done,total;
+const $=i=>document.getElementById(i),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function el(tag,text,p,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;p.append(e);return e}
+function show(){
+ right=done=0;$("m").textContent="";$("nav").textContent="";
+ for(const k in I){const b=el("button",k,$("nav"),k==cur?"on":""),i=document.createElement("span");i.textContent=I[k];b.prepend(i);b.onclick=()=>{cur=k;show();$("bar").scrollIntoView()}}
+ $("restart").onclick=()=>{show();$("bar").scrollIntoView()};
+ const [mc,tf]=L[cur].map(s=>s.trim().split("\n").map(x=>x.split("|")));
+ total=mc.length+tf.length;score();
+ let n=0;
+ const add=(q,opts,ans,note)=>{const s=el("section","",$("m"));el("p",++n+". "+q,s,"q");
+  const bs=opts.map(o=>el("button",o,s,"o"));
+  bs.forEach(b=>b.onclick=()=>{if(s.dataset.d)return;s.dataset.d=1;done++;
+   const ok=b.textContent==ans;if(ok)right++;else b.classList.add("n");
+   bs.find(x=>x.textContent==ans).classList.add("y");
+   el("p",(ok?"Correct. ":"Not quite. ")+(note||""),s,"f");score()})};
+ el("h2","Multiple choice",$("m"));mix(mc).forEach(([q,a,...w])=>add(q,mix([a,...w]),a));
+ el("h2","True or false",$("m"));mix(tf).forEach(([q,a,note])=>add(q,["True","False"],a=="T"?"True":"False",note));
+}
+function score(){$("pr").max=total;$("pr").value=done;$("s").textContent=`Score ${right} of ${done} answered (${total} questions)`}
+show();
+</script>
